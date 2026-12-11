@@ -37,7 +37,7 @@ export default defineConfig({
       provider: fontProviders.fontsource(),
       name: 'Amiri',
       cssVariable: '--font-amiri',
-      weights: [700],
+      weights: [400, 700],
       styles: ['normal'],
       subsets: ['arabic'],
     },

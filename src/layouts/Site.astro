@@ -1,0 +1,39 @@
+---
+import '@/styles/site.css';
+import Page from './Page.astro';
+import SiteHeader from '@/components/site/SiteHeader.astro';
+import SiteFooter from '@/components/site/SiteFooter.astro';
+import { website, type WebsiteLang } from '@/i18n';
+
+type Props = { lang: WebsiteLang; path: string; title: string; description?: string };
+const { lang, path, title, description } = Astro.props;
+---
+
+<Page title={title} description={description}>
+	<slot name="head" slot="head" />
+	<div class="site">
+		<a class="skip btn" href="#main">{website[lang].skip}</a>
+		<SiteHeader lang={lang} path={path} />
+		<main id="main" tabindex="-1" class="outline-none">
+			<slot />
+		</main>
+		<SiteFooter lang={lang} path={path} />
+	</div>
+</Page>
+
+<style>
+	.skip {
+		position: absolute;
+		inset-block-start: 8px;
+		inset-inline-start: 8px;
+		z-index: 20;
+	}
+	.skip:not(:focus) {
+		clip-path: inset(50%);
+		width: 1px;
+		height: 1px;
+		min-height: 0;
+		padding: 0;
+		overflow: hidden;
+	}
+</style>

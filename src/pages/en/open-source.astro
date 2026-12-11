@@ -1,0 +1,371 @@
+---
+import { Image } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { ChevronRight } from '@lucide/astro';
+import Site from '@/layouts/Site.astro';
+import { github, website } from '@/i18n';
+import palms from '@/assets/home/ground/crescent-over-palms.jpg';
+
+const lang = 'en';
+const s = website[lang].openSourcePage;
+---
+
+<Site lang={lang} path="open-source" title={`${website[lang].openSource} · Wird`} description={s.lede}>
+	<div class="page frame">
+		<header class="page-head centred">
+			<p class="eyebrow">{website[lang].openSource}</p>
+			<h1>{s.title}</h1>
+			<p class="lede">{s.lede}</p>
+			<a class="btn" href={github}>
+				<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+				{s.github}
+			</a>
+		</header>
+
+		<div class="repos">
+			<section class="repo corpus">
+				<Image src={palms} alt="" class="picture" />
+				<p class="name">wird-project/corpus</p>
+				<h2>{s.corpus}</h2>
+				<p class="text">{s.corpusText}</p>
+				<ul class="facts">
+					{s.facts.map(([n, what]) => <li><strong>{n}</strong> {what}</li>)}
+				</ul>
+				<div class="licence">
+					<p><span class="tag">CC0 1.0</span> {s.corpusCc0}</p>
+					<p><span class="tag">MIT</span> {s.corpusMit}</p>
+				</div>
+				<a class="link" href={`${github}/corpus`}>github.com/wird-project/corpus<ChevronRight class="rtl:-scale-x-100" aria-hidden="true" /></a>
+			</section>
+
+			<section class="repo">
+				<p class="name">wird-project/site</p>
+				<h2>{s.site}</h2>
+				<p class="text">{s.siteText}</p>
+				<div class="licence">
+					<p><span class="tag">MIT</span> {s.siteMit}</p>
+				</div>
+				<a class="link" href={`${github}/site`}>github.com/wird-project/site<ChevronRight class="rtl:-scale-x-100" aria-hidden="true" /></a>
+			</section>
+
+			<section class="repo">
+				<p class="name app">{s.appName} <span class="tag">{s.later}</span></p>
+				<h2>{s.app}</h2>
+				<p class="text">{s.appText}</p>
+			</section>
+		</div>
+
+		<section class="part">
+			<h2 class="title">{s.how}</h2>
+			<ol class="steps">
+				{s.steps.map(([name, text], i) => (
+					<li><span class="n" aria-hidden="true">{i + 1}</span><strong>{name}</strong> {text}</li>
+				))}
+			</ol>
+		</section>
+
+		<section class="part">
+			<h2 class="title">{s.rules}</h2>
+			<ul class="rules">
+				{s.ruleList.map(([name, text]) => <li><strong>{name}</strong> {text}</li>)}
+			</ul>
+		</section>
+
+		<section class="part found">
+			<h2 class="title">{s.found}</h2>
+			<p class="lede">{s.foundText}</p>
+			<div class="actions">
+				<a class="btn" href={`${github}/corpus/issues`}>{s.issue}</a>
+				<a class="link" href={getRelativeLocaleUrl(lang, 'contact')}>{website[lang].contact}<ChevronRight class="rtl:-scale-x-100" aria-hidden="true" /></a>
+			</div>
+		</section>
+	</div>
+</Site>
+
+<style>
+	.repos {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 24px;
+	}
+	.repo {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		padding: 64px;
+		border-radius: var(--w-r-card);
+		background: var(--w-surface);
+	}
+	.name {
+		font-family: var(--w-mono);
+		font-size: 15px;
+		line-height: 20px;
+		color: var(--w-secondary);
+	}
+	.app {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		font-family: inherit;
+		font-weight: 600;
+	}
+	.repo h2 {
+		margin-top: 16px;
+		font-size: 40px;
+		line-height: 44px;
+	}
+	.text {
+		margin-top: 16px;
+		max-width: 680px;
+		color: var(--w-secondary);
+	}
+	.licence {
+		display: grid;
+		gap: 8px;
+		margin-top: 24px;
+		font-size: 15px;
+		line-height: 24px;
+		color: var(--w-secondary);
+	}
+	.licence p {
+		display: flex;
+		align-items: flex-start;
+		gap: 16px;
+	}
+	.tag {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		height: 24px;
+		padding: 0 10px;
+		border: 1px solid var(--w-hairline);
+		border-radius: 999px;
+		font-family: var(--w-mono);
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--w-text);
+	}
+	.repo .link {
+		margin-top: auto;
+		padding-top: 24px;
+		font-family: var(--w-mono);
+		font-size: 15px;
+		font-weight: 500;
+	}
+
+	.corpus {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		grid-column: 1 / -1;
+		align-items: center;
+		padding: 96px 64px 64px;
+		text-align: center;
+	}
+	.corpus,
+	.corpus :is(h2, p, .tag, .link) {
+		color: #ffffff;
+	}
+	.picture {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: brightness(0.75);
+	}
+	.corpus h2 {
+		font-size: 64px;
+		line-height: 68px;
+		letter-spacing: -0.04em;
+	}
+	.corpus .text {
+		font-size: 19px;
+		line-height: 28px;
+	}
+	.facts {
+		align-self: stretch;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		margin-top: 64px;
+		padding-block: 40px;
+		border-block: 1px solid rgb(255 255 255 / 0.4);
+	}
+	.facts li + li {
+		border-inline-start: 1px solid rgb(255 255 255 / 0.4);
+	}
+	.facts strong {
+		display: block;
+		margin-bottom: 8px;
+		font-size: 80px;
+		line-height: 80px;
+		letter-spacing: -0.05em;
+	}
+	.corpus .licence {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 8px 40px;
+		margin-top: 40px;
+	}
+	.corpus .tag {
+		border-color: #ffffff;
+	}
+	.corpus .link {
+		padding-top: 16px;
+	}
+
+	.part {
+		margin-top: 160px;
+	}
+	.title {
+		font-size: 60px;
+		line-height: 63px;
+		letter-spacing: -0.04em;
+		text-align: center;
+	}
+	.steps,
+	.rules {
+		display: grid;
+		gap: 24px;
+		margin-top: 64px;
+		text-align: center;
+		line-height: 26px;
+		color: var(--w-secondary);
+	}
+	.steps {
+		position: relative;
+		grid-template-columns: repeat(4, 1fr);
+	}
+	.steps::before {
+		content: '';
+		position: absolute;
+		inset-inline: 12.5%;
+		top: 24px;
+		height: 1px;
+		background: var(--w-hairline);
+	}
+	.steps li {
+		padding-inline: 16px;
+	}
+	.n {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		margin: 0 auto 24px;
+		border-radius: 24px;
+		background: var(--w-accent);
+		color: var(--w-on-accent);
+		font-size: 20px;
+		font-weight: 700;
+		box-shadow: 0 0 0 8px var(--w-ground);
+	}
+	:is(.steps, .rules) strong {
+		display: block;
+		margin-bottom: 8px;
+		font-size: 24px;
+		line-height: 30px;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		color: var(--w-headline);
+	}
+	.rules {
+		grid-template-columns: repeat(3, 1fr);
+	}
+	.rules li {
+		padding-top: 24px;
+		border-top: 1px solid var(--w-hairline);
+	}
+	.found {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 96px 40px;
+		border-radius: var(--w-r-card);
+		background: var(--w-surface);
+		text-align: center;
+	}
+	.found .lede {
+		margin-top: 16px;
+	}
+	.actions {
+		display: flex;
+		align-items: center;
+		gap: 24px;
+		margin-top: 40px;
+	}
+
+	@media (max-width: 767px) {
+		.repos,
+		.steps,
+		.rules {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.repo {
+			padding: 40px 24px;
+		}
+		.repo h2 {
+			font-size: 32px;
+			line-height: 36px;
+		}
+		.corpus {
+			padding: 64px 24px 40px;
+		}
+		.corpus h2 {
+			font-size: 44px;
+			line-height: 48px;
+		}
+		.facts {
+			grid-template-columns: 1fr 1fr;
+			margin-top: 40px;
+			padding-block: 0;
+		}
+		.facts li {
+			padding-block: 24px;
+		}
+		.facts li + li:nth-child(odd) {
+			border-inline-start: 0;
+		}
+		.facts li:nth-child(n + 3) {
+			border-top: 1px solid rgb(255 255 255 / 0.4);
+		}
+		.facts strong {
+			font-size: 56px;
+			line-height: 56px;
+		}
+		.corpus .licence,
+		.corpus .licence p {
+			flex-direction: column;
+			align-items: center;
+			gap: 8px;
+		}
+		.repo .link {
+			font-size: 14px;
+		}
+		.part {
+			margin-top: 96px;
+		}
+		.title {
+			font-size: 40px;
+			line-height: 44px;
+		}
+		.steps,
+		.rules {
+			gap: 40px;
+			margin-top: 40px;
+		}
+		.steps::before {
+			display: none;
+		}
+		.found {
+			padding: 64px 24px;
+		}
+		.actions {
+			flex-direction: column;
+			gap: 8px;
+		}
+	}
+</style>

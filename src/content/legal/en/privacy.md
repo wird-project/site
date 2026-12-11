@@ -3,7 +3,7 @@ title: Privacy Policy
 updated: 2026-12-11
 ---
 
-Wird is an iPhone app for the adhkār of *Ḥiṣn al-Muslim* and for reading the Qurʾān, and wird-project.com is its
+Wird is an iPhone app for adhkār and for reading the Qurʾān, and wird-project.com is its
 website. This policy says what each of them collects, why, how long it is kept and how to have it removed.
 
 **In short:** Wird has no account, no advertising, no analytics and no tracking. What you keep in the app stays on

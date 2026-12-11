@@ -1,0 +1,198 @@
+/* The website's ground and shared pieces. Tokens carry --w- because the platform's shadcn theme owns --accent and --secondary. */
+:root:has(.site) {
+  color-scheme: light dark;
+  --w-ground: #ffffff;
+  --w-surface: #f2f2f7;
+  --w-surface-raised: #ffffff;
+  --w-text: #1c1c1e;
+  --w-headline: #000000;
+  --w-secondary: #6e6e73;
+  --w-hairline: rgb(60 60 67 / 0.14);
+  --w-field-edge: #8e8e93;
+  --w-accent: #856d46;
+  --w-on-accent: #ffffff;
+  --w-accent-text: #665335;
+  --w-red: #d70015;
+  --w-shadow: 0 24px 48px rgb(0 0 0 / 0.14), 0 6px 14px rgb(0 0 0 / 0.08);
+  --w-edge: transparent;
+  --w-gutter: 24px;
+  --w-r-card: 32px;
+  --w-sans: -apple-system, BlinkMacSystemFont, var(--font-inter), sans-serif;
+  --w-mono: ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:has(.site) {
+    --w-ground: #000000;
+    --w-surface: #1c1c1e;
+    --w-surface-raised: #2c2c2e;
+    --w-text: #f2f2f7;
+    --w-headline: #ffffff;
+    --w-secondary: #a1a1a6;
+    --w-hairline: rgb(255 255 255 / 0.14);
+    --w-accent: #c2a777;
+    --w-on-accent: #000000;
+    --w-accent-text: #c2a777;
+    --w-red: #ff453a;
+    --w-shadow: 0 24px 48px rgb(0 0 0 / 0.6), 0 6px 14px rgb(0 0 0 / 0.4);
+    --w-edge: rgb(255 255 255 / 0.1);
+  }
+}
+@media (max-width: 767px) {
+  :root:has(.site) {
+    --w-gutter: 20px;
+    --w-r-card: 28px;
+  }
+}
+
+body:has(> .site) {
+  background: var(--w-ground);
+}
+.site {
+  color: var(--w-text);
+  font-family: var(--w-sans);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+
+  & .frame {
+    width: 100%;
+    max-width: calc(1200px + 2 * var(--w-gutter));
+    margin-inline: auto;
+    padding-inline: var(--w-gutter);
+  }
+  & :is(h1, h2, h3) {
+    color: var(--w-headline);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  & p {
+    text-wrap: pretty;
+  }
+  & .eyebrow {
+    font-size: 17px;
+    line-height: 22px;
+    font-weight: 600;
+    color: var(--w-accent-text);
+  }
+  & .lede {
+    font-size: 21px;
+    line-height: 30px;
+    letter-spacing: -0.01em;
+    color: var(--w-secondary);
+  }
+  & .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--w-accent-text);
+
+    & svg {
+      width: 16px;
+      height: 16px;
+    }
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+  & .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: var(--w-accent);
+    color: var(--w-on-accent);
+    font-size: 17px;
+    line-height: 22px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover {
+      filter: brightness(1.08);
+    }
+  }
+  & .btn-small {
+    min-height: 44px;
+    padding: 0 20px;
+    font-size: 15px;
+  }
+  & .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--w-headline);
+
+    & svg {
+      width: 30px;
+      height: 28px;
+      color: var(--w-accent);
+    }
+  }
+  & :is(a, button):focus-visible {
+    outline: 3px solid var(--w-accent-text);
+    outline-offset: 3px;
+  }
+  & :is(a, button):not(.btn):focus-visible {
+    border-radius: 6px;
+  }
+
+  & .page {
+    padding-bottom: 160px;
+  }
+  & .page-head {
+    padding-block: 96px 64px;
+
+    & h1 {
+      margin-top: 16px;
+      font-size: 80px;
+      line-height: 84px;
+      letter-spacing: -0.045em;
+    }
+    & .lede {
+      margin-top: 24px;
+      max-width: 680px;
+    }
+    & .btn {
+      margin-top: 40px;
+    }
+  }
+  & .centred {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  @media (max-width: 767px) {
+    & .lede {
+      font-size: 19px;
+      line-height: 27px;
+    }
+    & .page {
+      padding-bottom: 96px;
+    }
+    & .page-head {
+      padding-block: 64px 40px;
+
+      & h1 {
+        font-size: 46px;
+        line-height: 50px;
+        letter-spacing: -0.04em;
+      }
+      & .lede {
+        margin-top: 16px;
+      }
+    }
+  }
+}

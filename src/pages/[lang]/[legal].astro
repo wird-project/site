@@ -1,9 +1,9 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Plain from '@/layouts/Plain.astro';
-import { langs, locales, site, type Lang } from '@/i18n';
+import { locales, site, type Lang } from '@/i18n';
 
-export const getStaticPaths = () => langs.flatMap((lang) => ['privacy', 'imprint'].map((legal) => ({ params: { lang, legal } })));
+export const getStaticPaths = () => ['privacy', 'imprint'].map((legal) => ({ params: { lang: 'ar', legal } }));
 
 const lang = Astro.params.lang as Lang;
 const { legal } = Astro.params;

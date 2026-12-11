@@ -3,7 +3,7 @@ import type { Kind } from './db/grants';
 export const langs = ['en', 'ar'] as const;
 export type Lang = (typeof langs)[number];
 export const langNames: Record<Lang, string> = { en: 'English', ar: 'العربية' };
-export const locales: Record<Lang, string> = { en: 'en', ar: 'ar-u-nu-arab' };
+export const locales: Record<Lang, string> = { en: 'en-GB', ar: 'ar-u-nu-arab' };
 
 // Placeholder wording until the owner writes it.
 const strings = {
@@ -152,3 +152,86 @@ const siteAr: typeof siteEn = {
 };
 
 export const site = (lang: Lang) => ({ en: siteEn, ar: siteAr })[lang];
+
+// The new website. English only until the owner approves the Arabic.
+export const website = {
+  en: {
+    skip: 'Skip to content',
+    home: 'Wird, home',
+    menu: 'Menu',
+    mainNav: 'Main',
+    footerNav: 'Footer',
+    features: 'Features',
+    openSource: 'Open Source',
+    contact: 'Contact',
+    privacy: 'Privacy Policy',
+    imprint: 'Imprint',
+    joinShort: 'Join the beta',
+    line: 'Your daily portion of Qur’an and adhkar',
+    copyright: '© 2026 Wird',
+    legal: {
+      eyebrow: 'Legal',
+      sections: 'Sections',
+      updated: 'Last updated',
+    },
+    contactPage: {
+      title: 'Write to us',
+      lede: 'Questions, suggestions or a mistake you found: write to us here.',
+      name: 'Name',
+      email: 'Email',
+      message: 'Message',
+      send: 'Send',
+      note: 'We reply by email. Your message is kept only as long as the conversation needs.',
+      sent: 'Thank you. Your message was sent; we reply by email.',
+      failed: 'Your message could not be sent. Check the form and try again.',
+      byEmail: 'By email',
+      byEmailText: 'Or write to us from your own mail app.',
+      mistake: 'A mistake in a text',
+      mistakeText: 'The texts are public. You can also open an issue on GitHub.',
+      issue: 'Open an issue',
+    },
+    openSourcePage: {
+      title: 'The texts are open',
+      lede: 'The adhkar and hadith Wird ships, and this website, are public on GitHub. Anyone can read them, check them against the books, and reuse them.',
+      github: 'Wird on GitHub',
+      corpus: 'The texts',
+      corpusText: 'The adhkar, the hadith and the Collections the app ships, one file for each dhikr and each hadith, with the build that turns them into the files the app uses.',
+      // Counted in corpus release 7.
+      facts: [
+        ['278', 'adhkar'],
+        ['350', 'hadith'],
+        ['127', 'Programs'],
+        ['10', 'Collections'],
+      ],
+      corpusCc0: 'The texts are in the public domain.',
+      corpusMit: 'The code.',
+      site: 'The website',
+      siteText: 'This website, the platform where invited contributors correct and translate the texts, and the service that brings the Qurʾān to the app.',
+      siteMit: 'The code. The Wird name, the Wird mark and the pictures are not: all rights reserved.',
+      appName: 'The iPhone app',
+      later: 'Later',
+      app: 'The app’s code comes later',
+      appText: 'The app’s own code is not public yet. It will be published later.',
+      how: 'How a correction reaches the app',
+      steps: [
+        ['A change is proposed.', 'Anyone can open a pull request that changes a text.'],
+        ['It is checked.', 'Tests run on every change and compare it with the latest release.'],
+        ['A maintainer accepts it.', 'Every change stays on GitHub, where anyone can see it.'],
+        ['A release ships it.', 'The next app update brings it to your iPhone.'],
+      ],
+      rules: 'What never changes',
+      ruleList: [
+        ['The Arabic is kept as written.', 'Nothing in the build normalises it, trims it or fixes its vowel marks.'],
+        ['No AI-made religious content.', 'No machine translation, no summaries. Every word comes from a person.'],
+        ['The Qurʾān is not in these repositories.', 'Its text comes from Quran Foundation, and the app downloads it through our server.'],
+      ],
+      found: 'Found a mistake in a text?',
+      foundText: 'Open an issue on GitHub, or write to us.',
+      issue: 'Open an issue',
+    },
+  },
+};
+export type WebsiteLang = keyof typeof website;
+
+export const testflight = 'https://testflight.apple.com/join/pByy2ydV';
+export const github = 'https://github.com/wird-project';
