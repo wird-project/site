@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "site",
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": { "CORPUS_REPO": "wird-project/corpus-sandbox", "TURNSTILE_SITE_KEY": "0x4AAAAAAGq2zkwsTWcVLo0m", "CONTRIBUTE": "off" },
+  "routes": [{ "pattern": "wird-project.com", "custom_domain": true }],
+  "send_email": [{ "name": "CONTACT_EMAIL", "allowed_sender_addresses": ["noreply@wird-project.com"] }],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "site", "database_id": "98bd98fd-59a8-4502-b0fc-1f06da0e21e1", "preview_database_id": "local", "migrations_dir": "drizzle", "migrations_pattern": "drizzle/*/migration.sql" }
+  ]
+}

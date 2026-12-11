@@ -1,0 +1,29 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { site, langNames, langs, type Lang } from '@/i18n';
+import Mark from './Mark.astro';
+
+type Props = { lang: Lang; path?: string; night?: boolean };
+const { lang, path = '', night = false } = Astro.props;
+const s = site(lang);
+const link = 'inline-flex min-h-11 min-w-11 items-center justify-center hover:underline aria-[current=page]:font-semibold';
+---
+
+<footer class:list={['border-t pt-7 pb-10 text-[15px]', night ? 'border-white/10 text-night-muted' : 'border-border text-muted-foreground']}>
+	<div class="wrap flex flex-wrap items-center justify-between gap-4">
+		<span role="img" aria-label={s.home} class={night ? 'text-night-ink' : 'text-foreground'}><Mark /></span>
+		<nav class:list={['flex flex-wrap gap-6', night ? 'text-night-ink' : 'text-foreground']}>
+			<a href={getRelativeLocaleUrl(lang, 'privacy')} aria-current={path === 'privacy' ? 'page' : undefined} class={link}>{s.privacy}</a>
+			<a href={getRelativeLocaleUrl(lang, 'contact')} aria-current={path === 'contact' ? 'page' : undefined} class={link}>{s.contact}</a>
+			<a href={getRelativeLocaleUrl(lang, 'imprint')} aria-current={path === 'imprint' ? 'page' : undefined} class={link}>{s.imprint}</a>
+			{
+				langs.map((l) => (
+					<a href={getRelativeLocaleUrl(l, path)} hreflang={l} lang={l} class={link}>
+						{langNames[l]}
+					</a>
+				))
+			}
+		</nav>
+		<span>{s.copyright}</span>
+	</div>
+</footer>

@@ -1,0 +1,29 @@
+---
+import { actions } from 'astro:actions';
+import Page from '../../../layouts/Page.astro';
+import { t, type Lang } from '../../../i18n';
+
+export const prerender = false;
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const result = Astro.getActionResult(actions.signIn);
+---
+
+<Page title={s.signIn}>
+	<h1>{s.signIn}</h1>
+	{Astro.url.searchParams.has('expired') && <p role="alert">{s.linkFailed}</p>}
+	{
+		result?.data ? (
+			<p role="status">{s.linkSent}</p>
+		) : (
+			<form method="POST" action={actions.signIn}>
+				<input type="hidden" name="lang" value={lang} />
+				<label>
+					{s.email}
+					<input type="email" name="email" required autocomplete="email" />
+				</label>
+				<button>{s.sendLink}</button>
+			</form>
+		)
+	}
+</Page>

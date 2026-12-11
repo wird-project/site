@@ -1,0 +1,23 @@
+---
+import { Font } from 'astro:assets';
+import '@/styles/global.css';
+
+const lang = Astro.currentLocale ?? 'en';
+const { title, description } = Astro.props;
+---
+
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} class="motion-safe:scroll-smooth">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<Font cssVariable="--font-inter" preload={lang !== 'ar'} />
+		<Font cssVariable="--font-plex-arabic" preload={lang === 'ar'} />
+		{description && <meta name="description" content={description} />}
+		<slot name="head" />
+		<title>{title}</title>
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>

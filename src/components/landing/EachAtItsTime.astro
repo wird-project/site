@@ -1,0 +1,58 @@
+---
+import { Picture } from 'astro:assets';
+import { site, type Lang } from '@/i18n';
+import Band from './Band.astro';
+import Heading from './Heading.astro';
+import Phone from './Phone.astro';
+import dome from '@/assets/landing/bg/dome-midday.jpg';
+import nowEn from '@/assets/landing/now-en.jpg';
+import nowAr from '@/assets/landing/now-ar.jpg';
+import stripEn from '@/assets/landing/strip-en.png';
+import stripAr from '@/assets/landing/strip-ar.png';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const s = site(lang);
+
+// The Now row's top-left corner over the phone screen, in points of the 402-wide Figma frame.
+// Re-measure x and y whenever a screen or strip export changes.
+const shots = {
+	en: { screen: nowEn, strip: stripEn, x: -458, y: 307 },
+	ar: { screen: nowAr, strip: stripAr, x: -410, y: 311 },
+};
+const { screen, strip, x, y } = shots[lang];
+---
+
+<Band bg={dome} aria-labelledby="h-time" class="py-[clamp(48px,6vw,72px)]">
+	<div class="wrap">
+		<Heading id="h-time" title={s.timeTitle} lead={s.timeLead} centred />
+		<div class="now">
+			<Picture src={strip} alt="" width={948} densities={[1, 2]} formats={['avif', 'webp']} loading="lazy" class="strip" />
+			<Phone src={screen} alt={s.timeAlt} class="relative z-10" />
+		</div>
+	</div>
+</Band>
+
+<style define:vars={{ x, y }}>
+	.now {
+		--s: clamp(190px, calc((100svh - 365px) / 2.17), 300px);
+		position: relative;
+		width: calc(var(--s) + 18px);
+		margin: 32px auto 0;
+	}
+	@media (max-width: 700px) {
+		.now {
+			--s: clamp(190px, calc((100svh - 400px) / 2.17), 230px);
+		}
+	}
+	.now :global(.strip) {
+		position: absolute;
+		z-index: 20;
+		max-width: none;
+		width: calc(var(--s) * 1270 / 402);
+		height: auto;
+		top: calc(9px + var(--s) * var(--y) / 402);
+		left: calc(9px + var(--s) * var(--x) / 402);
+		border-radius: calc(var(--s) * 26 / 402);
+	}
+</style>

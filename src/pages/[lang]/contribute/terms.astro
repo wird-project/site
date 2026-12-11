@@ -1,0 +1,19 @@
+---
+import { actions } from 'astro:actions';
+import Page from '../../../layouts/Page.astro';
+import { t, type Lang } from '../../../i18n';
+
+export const prerender = false;
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const result = Astro.getActionResult(actions.acceptTerms);
+if (result?.data || Astro.locals.user?.termsAcceptedAt) return Astro.redirect(`/${lang}/contribute/`);
+---
+
+<Page title={s.terms}>
+	<h1>{s.terms}</h1>
+	<p>{s.termsText}</p>
+	<form method="POST" action={actions.acceptTerms}>
+		<button>{s.accept}</button>
+	</form>
+</Page>

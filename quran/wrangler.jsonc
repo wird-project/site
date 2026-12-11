@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "quran",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "api.wird-project.com", "custom_domain": true }],
+  "triggers": { "crons": ["0 3 * * *"] },
+  "vars": { "APPLE_TEAM_ID": "26N44TZYJZ", "APPLE_BUNDLE_ID": "com.gharsallah.wird", "R2_BUCKET": "wird-quran" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "site", "database_id": "98bd98fd-59a8-4502-b0fc-1f06da0e21e1", "preview_database_id": "local", "migrations_dir": "../drizzle", "migrations_pattern": "../drizzle/*/migration.sql" }
+  ],
+  "r2_buckets": [{ "binding": "QURAN", "bucket_name": "wird-quran" }]
+}

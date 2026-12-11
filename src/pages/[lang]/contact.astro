@@ -1,0 +1,48 @@
+---
+import { env } from 'cloudflare:workers';
+import { actions, isInputError } from 'astro:actions';
+import Plain from '@/layouts/Plain.astro';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { langs, site, type Lang } from '@/i18n';
+
+export const prerender = false;
+const lang = Astro.params.lang as Lang;
+if (!langs.includes(lang)) return new Response(null, { status: 404 });
+const s = site(lang);
+const result = Astro.getActionResult(actions.contact);
+const invalid = isInputError(result?.error) ? result.error.fields : {};
+---
+
+<Plain lang={lang} path="contact" title={s.contact}>
+	<h1 class="text-4xl font-bold tracking-tight text-balance rtl:tracking-normal">{s.contact}</h1>
+	{
+		result?.data ? (
+			<p role="status" class="mt-6 text-lg">{s.contactSent}</p>
+		) : (
+			<>
+				<p class="mt-4 text-lg text-muted-foreground">{s.contactIntro}</p>
+				{result?.error && <p role="alert" class="mt-6 font-medium text-destructive">{s.contactFailed}</p>}
+				<form method="POST" action={actions.contact} class="mt-8 grid gap-6">
+					<div class="grid gap-2">
+						<Label htmlFor="name">{s.contactName}</Label>
+						<Input id="name" name="name" required maxLength={100} autoComplete="name" aria-invalid={invalid.name ? true : undefined} className="h-11" />
+					</div>
+					<div class="grid gap-2">
+						<Label htmlFor="email">{s.contactEmail}</Label>
+						<Input id="email" name="email" type="email" required autoComplete="email" dir="ltr" aria-invalid={invalid.email ? true : undefined} className="h-11" />
+					</div>
+					<div class="grid gap-2">
+						<Label htmlFor="message">{s.contactMessage}</Label>
+						<Textarea id="message" name="message" required maxLength={5000} rows={6} aria-invalid={invalid.message ? true : undefined} className="min-h-40" />
+					</div>
+					<div class="cf-turnstile" data-sitekey={env.TURNSTILE_SITE_KEY} data-language={lang}></div>
+					<Button type="submit" size="lg" className="h-11 justify-self-start px-6">{s.contactSend}</Button>
+				</form>
+				<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+			</>
+		)
+	}
+</Plain>

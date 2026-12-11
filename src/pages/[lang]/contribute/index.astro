@@ -1,0 +1,31 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { t, type Lang } from '../../../i18n';
+
+export const prerender = false;
+const lang = Astro.params.lang as Lang;
+const s = t(lang);
+const { user, grants = [], ability } = Astro.locals;
+const languageName = new Intl.DisplayNames([lang], { type: 'language' });
+---
+
+<Page title={s.contribute}>
+	<h1>{user?.name}</h1>
+	{ability?.can('manage', 'all') && <p>{s.owner}</p>}
+	<h2>{s.grants}</h2>
+	{
+		grants.length ? (
+			<ul>
+				{grants.map((g) => (
+					<li>{languageName.of(g.language)} × {s.kinds[g.kind]}</li>
+				))}
+			</ul>
+		) : (
+			<p>{s.noGrants}</p>
+		)
+	}
+	<form method="POST" action="/api/sign-out">
+		<input type="hidden" name="lang" value={lang} />
+		<button>{s.signOut}</button>
+	</form>
+</Page>

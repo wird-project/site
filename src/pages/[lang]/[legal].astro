@@ -1,0 +1,22 @@
+---
+import { getEntry, render } from 'astro:content';
+import Plain from '@/layouts/Plain.astro';
+import { langs, locales, site, type Lang } from '@/i18n';
+
+export const getStaticPaths = () => langs.flatMap((lang) => ['privacy', 'imprint'].map((legal) => ({ params: { lang, legal } })));
+
+const lang = Astro.params.lang as Lang;
+const { legal } = Astro.params;
+const entry = await getEntry('legal', `${lang}/${legal}`);
+if (!entry) throw new Error(`Missing src/content/legal/${lang}/${legal}.md`);
+const { Content } = await render(entry);
+const updated = new Intl.DateTimeFormat(locales[lang], { dateStyle: 'long' }).format(entry.data.updated);
+---
+
+<Plain lang={lang} path={legal} title={entry.data.title}>
+	<h1 class="text-4xl font-bold tracking-tight text-balance rtl:tracking-normal">{entry.data.title}</h1>
+	<p class="mt-2 text-sm text-muted-foreground">{site(lang).lastUpdated}: <time datetime={entry.data.updated.toISOString().slice(0, 10)}>{updated}</time></p>
+	<div class="mt-8 space-y-4 text-lg leading-relaxed [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold [&_li]:ms-6 [&_ul]:list-disc [&_ul]:space-y-2">
+		<Content />
+	</div>
+</Plain>

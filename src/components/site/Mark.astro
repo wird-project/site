@@ -1,0 +1,7 @@
+---
+import { markPaths, markViewBox } from '../mark';
+---
+
+<svg viewBox={markViewBox} fill="currentColor" aria-hidden="true" class="h-[41px] w-11">
+	{markPaths.map((d) => <path d={d} />)}
+</svg>

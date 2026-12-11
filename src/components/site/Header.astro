@@ -1,0 +1,33 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { site, langNames, langs, type Lang } from '@/i18n';
+import Mark from './Mark.astro';
+
+type Props = { lang: Lang; path?: string; overPicture?: boolean };
+const { lang, path = '', overPicture = false } = Astro.props;
+const s = site(lang);
+---
+
+<header class:list={[overPicture ? 'absolute inset-x-0 top-0 z-20 text-white' : 'border-b border-border']}>
+	<div class="wrap flex h-[76px] items-center justify-between gap-4">
+		<a href={getRelativeLocaleUrl(lang)} aria-label={s.home} class="flex"><Mark /></a>
+		<nav aria-label={s.languages} class:list={['flex items-center gap-1 rounded-full p-1', overPicture ? 'bg-black/30 backdrop-blur-md' : 'bg-muted']}>
+			{
+				langs.map((l) => (
+					<a
+						href={getRelativeLocaleUrl(l, path)}
+						hreflang={l}
+						lang={l}
+						aria-current={l === lang ? 'page' : undefined}
+						class:list={[
+							'flex min-h-11 items-center rounded-full px-3.5 text-[15px] font-semibold max-[480px]:px-[11px]',
+							overPicture ? 'text-white/90 aria-[current=page]:bg-white aria-[current=page]:text-phone' : 'text-muted-foreground aria-[current=page]:bg-background aria-[current=page]:text-foreground',
+						]}
+					>
+						{langNames[l]}
+					</a>
+				))
+			}
+		</nav>
+	</div>
+</header>

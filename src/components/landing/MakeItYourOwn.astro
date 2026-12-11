@@ -1,0 +1,24 @@
+---
+import { site, type Lang } from '@/i18n';
+import Band from './Band.astro';
+import Heading from './Heading.astro';
+import Phone from './Phone.astro';
+import dome from '@/assets/landing/bg/dome-sunset.jpg';
+import newprogEn from '@/assets/landing/newprog-en.jpg';
+import newprogAr from '@/assets/landing/newprog-ar.jpg';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const s = site(lang);
+---
+
+<Band bg={dome} aria-labelledby="h-own">
+	<div class="wrap grid items-center gap-[clamp(32px,6vw,96px)] min-[701px]:grid-cols-2">
+		<Heading id="h-own" title={s.ownTitle} lead={s.ownLead} />
+		<Phone
+			src={lang === 'ar' ? newprogAr : newprogEn}
+			alt={s.ownAlt}
+			class="w-[300px] max-w-full justify-self-center max-[1024px]:w-[280px] max-[700px]:w-[240px]"
+		/>
+	</div>
+</Band>

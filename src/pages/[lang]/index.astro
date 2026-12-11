@@ -1,0 +1,32 @@
+---
+import { Font } from 'astro:assets';
+import Page from '@/layouts/Page.astro';
+import { site, langs, type Lang } from '@/i18n';
+import Header from '@/components/site/Header.astro';
+import Hero from '@/components/landing/Hero.astro';
+import Meaning from '@/components/landing/Meaning.astro';
+import EachAtItsTime from '@/components/landing/EachAtItsTime.astro';
+import ReadYourWay from '@/components/landing/ReadYourWay.astro';
+import Reminders from '@/components/landing/Reminders.astro';
+import MakeItYourOwn from '@/components/landing/MakeItYourOwn.astro';
+import Join from '@/components/landing/Join.astro';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as Lang;
+const s = site(lang);
+---
+
+<Page title={s.title} description={s.description}>
+	<Font slot="head" cssVariable="--font-amiri" />
+	<Header lang={lang} overPicture />
+	<main class="overflow-x-clip">
+		<Hero lang={lang} />
+		<Meaning lang={lang} />
+		<EachAtItsTime lang={lang} />
+		<ReadYourWay lang={lang} />
+		<Reminders lang={lang} />
+		<MakeItYourOwn lang={lang} />
+	</main>
+	<Join lang={lang} />
+</Page>

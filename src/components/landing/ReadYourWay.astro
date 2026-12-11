@@ -1,0 +1,32 @@
+---
+import { site, type Lang } from '@/i18n';
+import Band from './Band.astro';
+import Heading from './Heading.astro';
+import Phone from './Phone.astro';
+import ReadingViews from './ReadingViews';
+import terraced from '@/assets/landing/bg/terraced-sunrise.jpg';
+import linesEn from '@/assets/landing/lines-en.jpg';
+import linesAr from '@/assets/landing/lines-ar.jpg';
+import scrollEn from '@/assets/landing/scroll-en.jpg';
+import scrollAr from '@/assets/landing/scroll-ar.jpg';
+import pageEn from '@/assets/landing/page-en.jpg';
+import pageAr from '@/assets/landing/page-ar.jpg';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const { views, ...s } = site(lang);
+const shots = lang === 'ar' ? { lines: linesAr, scroll: scrollAr, page: pageAr } : { lines: linesEn, scroll: scrollEn, page: pageEn };
+const names = { lines: views.lines.name, scroll: views.scroll.name, page: views.page.name };
+const phone = 'w-[300px] max-w-full max-[1024px]:w-[280px] max-[700px]:w-[240px]';
+---
+
+<Band bg={terraced} aria-labelledby="h-read">
+	<div class="wrap">
+		<ReadingViews client:visible dir={lang === 'ar' ? 'rtl' : 'ltr'} label={views.label} names={names}>
+			<Heading id="h-read" title={s.readTitle} lead={s.readLead} />
+			<Phone slot="lines" src={shots.lines} alt={views.lines.alt} class={phone} />
+			<Phone slot="scroll" src={shots.scroll} alt={views.scroll.alt} class={phone} />
+			<Phone slot="page" src={shots.page} alt={views.page.alt} class={phone} />
+		</ReadingViews>
+	</div>
+</Band>
