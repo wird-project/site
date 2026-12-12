@@ -11,7 +11,7 @@ const contribute = /^\/([^/]+)\/contribute(?:\/(.*?))?\/?$/;
 const contributorOnly = /^\/(api\/|[^/]+\/contribute(\/|$))/;
 
 export const onRequest = defineMiddleware(async (ctx, next) => {
-  const shortcut = ctx.url.pathname.match(/^\/(privacy|contact|imprint)\/?$/);
+  const shortcut = ctx.url.pathname.match(/^\/(privacy|contact|imprint|open-source)\/?$/);
   if (shortcut) return ctx.redirect(`/${ctx.preferredLocale ?? 'en'}/${shortcut[1]}`, 302);
   if (env.CONTRIBUTE !== 'on') {
     const { action } = getActionContext(ctx);

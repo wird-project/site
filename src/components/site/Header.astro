@@ -1,33 +1,140 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { site, langNames, langs, type Lang } from '@/i18n';
+import { Menu } from '@lucide/astro';
+import { langNames, langs, testflight, website, type Lang } from '@/i18n';
 import Mark from './Mark.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
 
-type Props = { lang: Lang; path?: string; overPicture?: boolean };
-const { lang, path = '', overPicture = false } = Astro.props;
-const s = site(lang);
+type Props = { lang: Lang; path: string };
+const { lang, path } = Astro.props;
+const s = website[lang];
+const other = langs.find((l) => l !== lang)!;
+const links = [
+	{ href: `${getRelativeLocaleUrl(lang)}#features`, text: s.features },
+	{ href: getRelativeLocaleUrl(lang, 'open-source'), text: s.openSource, current: path === 'open-source' },
+	{ href: getRelativeLocaleUrl(lang, 'contact'), text: s.contact, current: path === 'contact' },
+];
 ---
 
-<header class:list={[overPicture ? 'absolute inset-x-0 top-0 z-20 text-white' : 'border-b border-border']}>
-	<div class="wrap flex h-[76px] items-center justify-between gap-4">
-		<a href={getRelativeLocaleUrl(lang)} aria-label={s.home} class="flex"><Mark /></a>
-		<nav aria-label={s.languages} class:list={['flex items-center gap-1 rounded-full p-1', overPicture ? 'bg-black/30 backdrop-blur-md' : 'bg-muted']}>
-			{
-				langs.map((l) => (
-					<a
-						href={getRelativeLocaleUrl(l, path)}
-						hreflang={l}
-						lang={l}
-						aria-current={l === lang ? 'page' : undefined}
-						class:list={[
-							'flex min-h-11 items-center rounded-full px-3.5 text-[15px] font-semibold max-[480px]:px-[11px]',
-							overPicture ? 'text-white/90 aria-[current=page]:bg-white aria-[current=page]:text-phone' : 'text-muted-foreground aria-[current=page]:bg-background aria-[current=page]:text-foreground',
-						]}
-					>
-						{langNames[l]}
-					</a>
-				))
-			}
+<header>
+	<div class="frame bar">
+		<a class="brand" href={getRelativeLocaleUrl(lang)} aria-label={s.home}><Mark />{lang === 'en' && <span>Wird</span>}</a>
+		<nav class="wide" aria-label={s.mainNav}>
+			{links.map((l) => <a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.text}</a>)}
 		</nav>
+		<div class="end">
+			<a class="language" href={getRelativeLocaleUrl(other, path)} hreflang={other} lang={other}>{langNames[other]}</a>
+			<div class="switch"><ThemeSwitch lang={lang} /></div>
+			<a class="btn btn-small" href={testflight}>{s.joinShort}</a>
+			<button type="button" class="menu-button" popovertarget="menu" aria-label={s.menu}><Menu size={22} aria-hidden="true" /></button>
+		</div>
 	</div>
+	<nav id="menu" popover aria-label={s.mainNav}>
+		{links.map((l) => <a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.text}</a>)}
+		<a href={getRelativeLocaleUrl(other, path)} hreflang={other} lang={other}>{langNames[other]}</a>
+		<ThemeSwitch lang={lang} row />
+	</nav>
 </header>
+
+<script>
+	// A link to a section of this page leaves the menu open otherwise.
+	const menu = document.getElementById('menu');
+	menu?.addEventListener('click', (e) => {
+		if ((e.target as Element).closest('a')) menu.hidePopover();
+	});
+</script>
+
+<style>
+	header {
+		border-bottom: 1px solid var(--w-hairline);
+	}
+	.bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		height: 64px;
+	}
+	.wide {
+		display: flex;
+		gap: 36px;
+		font-size: 15px;
+		font-weight: 500;
+	}
+	nav a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+	nav a:hover {
+		color: var(--w-accent-text);
+	}
+	nav a[aria-current='page'] {
+		color: var(--w-accent-text);
+		font-weight: 600;
+		text-decoration: underline 2px;
+		text-underline-offset: 6px;
+	}
+	.end {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+	.language {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding-inline: 12px;
+		font-size: 15px;
+		font-weight: 500;
+	}
+	.language:hover {
+		color: var(--w-accent-text);
+	}
+	.switch {
+		margin-inline-end: 4px;
+	}
+	.menu-button {
+		display: none;
+		width: 44px;
+		height: 44px;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+	}
+	#menu {
+		position: absolute;
+		inset: 72px var(--w-gutter) auto;
+		width: auto;
+		margin: 0;
+		padding: 8px 24px;
+		border: 1px solid var(--w-hairline);
+		border-radius: 20px;
+		background: var(--w-surface-raised);
+		color: var(--w-text);
+		box-shadow: var(--w-shadow);
+	}
+	#menu a {
+		display: flex;
+		min-height: 52px;
+		font-weight: 600;
+	}
+	#menu a + a {
+		border-top: 1px solid var(--w-hairline);
+	}
+	@media (max-width: 767px) {
+		.language,
+		.switch,
+		.wide {
+			display: none;
+		}
+		.menu-button {
+			display: inline-flex;
+		}
+	}
+	@media (min-width: 768px) {
+		#menu {
+			display: none;
+		}
+	}
+</style>

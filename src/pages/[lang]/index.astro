@@ -1,32 +1,23 @@
 ---
 import { Font } from 'astro:assets';
-import Page from '@/layouts/Page.astro';
-import { site, type Lang } from '@/i18n';
-import Header from '@/components/site/Header.astro';
-import Hero from '@/components/landing/Hero.astro';
-import Meaning from '@/components/landing/Meaning.astro';
-import EachAtItsTime from '@/components/landing/EachAtItsTime.astro';
-import ReadYourWay from '@/components/landing/ReadYourWay.astro';
-import Reminders from '@/components/landing/Reminders.astro';
-import MakeItYourOwn from '@/components/landing/MakeItYourOwn.astro';
-import Join from '@/components/landing/Join.astro';
+import Site from '@/layouts/Site.astro';
+import { langs, website, type Lang } from '@/i18n';
+import Hero from '@/components/home/Hero.astro';
+import Features from '@/components/home/Features.astro';
+import Meaning from '@/components/home/Meaning.astro';
+import Closing from '@/components/home/Closing.astro';
+import Join from '@/components/home/Join.astro';
 
-export const getStaticPaths = () => [{ params: { lang: 'ar' } }];
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
 
 const lang = Astro.params.lang as Lang;
-const s = site(lang);
 ---
 
-<Page title={s.title} description={s.description}>
+<Site lang={lang} path="" title={website[lang].title} description={website[lang].description}>
 	<Font slot="head" cssVariable="--font-amiri" />
-	<Header lang={lang} overPicture />
-	<main class="overflow-x-clip">
-		<Hero lang={lang} />
-		<Meaning lang={lang} />
-		<EachAtItsTime lang={lang} />
-		<ReadYourWay lang={lang} />
-		<Reminders lang={lang} />
-		<MakeItYourOwn lang={lang} />
-	</main>
+	<Hero lang={lang} />
+	<Features lang={lang} />
+	<Meaning lang={lang} />
+	<Closing lang={lang} />
 	<Join lang={lang} />
-</Page>
+</Site>

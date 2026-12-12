@@ -17,7 +17,7 @@
   --w-edge: light-dark(transparent, rgb(255 255 255 / 0.1));
   --w-gutter: 24px;
   --w-r-card: 32px;
-  --w-sans: -apple-system, BlinkMacSystemFont, var(--font-inter), sans-serif;
+  --w-sans: -apple-system, BlinkMacSystemFont, var(--font-inter), var(--font-plex-arabic), sans-serif;
   --w-mono: ui-monospace, Menlo, monospace;
 }
 /* Set by the theme script in Site.astro; without it the page follows the device. */
@@ -194,5 +194,21 @@ body:has(> .site) {
         margin-top: 16px;
       }
     }
+  }
+}
+
+/* Arabic letters join, so they take no tracking, and their marks need taller lines. */
+[dir='rtl'] .site {
+  & * {
+    letter-spacing: 0 !important;
+  }
+  & :is(h1, h2, h3) {
+    line-height: 1.3 !important;
+  }
+  & :is(.lede, .text, .note, .definition, .prose, .nothing p, .card > p, article > p, .steps li, .rules li) {
+    line-height: 1.7 !important;
+  }
+  & :is(.lede, .definition, .nothing p, .card > p, .steps li) {
+    text-wrap: balance;
   }
 }

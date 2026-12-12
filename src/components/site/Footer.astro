@@ -1,29 +1,122 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { site, langNames, langs, type Lang } from '@/i18n';
+import { github, langNames, langs, website, type Lang } from '@/i18n';
 import Mark from './Mark.astro';
 
-type Props = { lang: Lang; path?: string; night?: boolean };
-const { lang, path = '', night = false } = Astro.props;
-const s = site(lang);
-const link = 'inline-flex min-h-11 min-w-11 items-center justify-center hover:underline aria-[current=page]:font-semibold';
+type Props = { lang: Lang; path: string };
+const { lang, path } = Astro.props;
+const s = website[lang];
+const other = langs.find((l) => l !== lang)!;
+const links = [
+	['privacy', s.privacy],
+	['imprint', s.imprint],
+	['contact', s.contact],
+	['open-source', s.openSource],
+];
 ---
 
-<footer class:list={['border-t pt-7 pb-10 text-[15px]', night ? 'border-white/10 text-night-muted' : 'border-border text-muted-foreground']}>
-	<div class="wrap flex flex-wrap items-center justify-between gap-4">
-		<span role="img" aria-label={s.home} class={night ? 'text-night-ink' : 'text-foreground'}><Mark /></span>
-		<nav class:list={['flex flex-wrap gap-6', night ? 'text-night-ink' : 'text-foreground']}>
-			<a href={getRelativeLocaleUrl(lang, 'privacy')} aria-current={path === 'privacy' ? 'page' : undefined} class={link}>{s.privacy}</a>
-			<a href={getRelativeLocaleUrl(lang, 'contact')} aria-current={path === 'contact' ? 'page' : undefined} class={link}>{s.contact}</a>
-			<a href={getRelativeLocaleUrl(lang, 'imprint')} aria-current={path === 'imprint' ? 'page' : undefined} class={link}>{s.imprint}</a>
-			{
-				langs.map((l) => (
-					<a href={getRelativeLocaleUrl(l, path)} hreflang={l} lang={l} class={link}>
-						{langNames[l]}
-					</a>
-				))
-			}
-		</nav>
-		<span>{s.copyright}</span>
+<footer>
+	<div class="watermark"><Mark /></div>
+	<div class="frame inner">
+		<div class="top">
+			<div>
+				<a class="brand" href={getRelativeLocaleUrl(lang)} aria-label={s.home}><Mark />{lang === 'en' && <span>Wird</span>}</a>
+				<p class="line">{s.line}</p>
+			</div>
+			<nav aria-label={s.footerNav}>
+				{links.map(([to, text]) => <a href={getRelativeLocaleUrl(lang, to)} aria-current={path === to ? 'page' : undefined}>{text}</a>)}
+				<a href={github}>GitHub</a>
+				<a href={getRelativeLocaleUrl(other, path)} hreflang={other} lang={other}>{langNames[other]}</a>
+			</nav>
+		</div>
+		<p class="bottom">{s.copyright}</p>
 	</div>
 </footer>
+
+<style>
+	footer {
+		position: relative;
+		overflow: hidden;
+		border-top: 1px solid rgb(255 255 255 / 0.14);
+		background: #000000;
+		color: #f2f2f7;
+	}
+	.inner {
+		position: relative;
+		padding-block: 72px 40px;
+	}
+	.top {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 40px;
+	}
+	.brand,
+	.brand :global(svg) {
+		color: #ffffff !important;
+	}
+	.line {
+		margin-top: 10px;
+		font-size: 15px;
+		color: #a1a1a6;
+	}
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 32px;
+		font-size: 15px;
+		font-weight: 500;
+	}
+	nav a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+	nav a:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	footer a:focus-visible {
+		outline-color: #ffffff !important;
+	}
+	.bottom {
+		margin-top: 220px;
+		padding-top: 20px;
+		border-top: 1px solid rgb(255 255 255 / 0.14);
+		font-size: 13px;
+		color: #a1a1a6;
+	}
+	.watermark {
+		position: absolute;
+		inset-inline: 0;
+		bottom: -210px;
+		display: flex;
+		justify-content: center;
+		color: #141414;
+	}
+	.watermark :global(svg) {
+		width: 520px;
+		height: 490px;
+	}
+	@media (max-width: 767px) {
+		.top {
+			flex-direction: column;
+			gap: 24px;
+		}
+		nav {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0;
+		}
+		.bottom {
+			margin-top: 140px;
+		}
+		.watermark {
+			bottom: -120px;
+		}
+		.watermark :global(svg) {
+			width: 300px;
+			height: 283px;
+		}
+	}
+</style>

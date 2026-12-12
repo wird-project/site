@@ -1,9 +1,9 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { BookOpen, ChevronRight, Smartphone } from '@lucide/astro';
-import { website, type WebsiteLang } from '@/i18n';
+import { website, type Lang } from '@/i18n';
 
-type Props = { lang: WebsiteLang };
+type Props = { lang: Lang };
 const { lang } = Astro.props;
 const s = website[lang];
 ---

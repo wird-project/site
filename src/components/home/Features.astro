@@ -1,34 +1,54 @@
 ---
 import { Image } from 'astro:assets';
-import { website, type WebsiteLang } from '@/i18n';
+import { website, type Lang } from '@/i18n';
 import Phone from './Phone.astro';
 import Shot from './Shot.astro';
 import nightfall from '@/assets/home/ground/dome-nightfall.jpg';
 import sunrise from '@/assets/home/ground/terraced-sunrise.jpg';
 import whiteTown from '@/assets/home/ground/white-town.jpg';
-import lines from '@/assets/home/app/read-lines-en.png';
-import scroll from '@/assets/home/app/read-scroll-en.png';
-import page from '@/assets/home/app/read-page-en.png';
-import mushaf from '@/assets/home/app/mushaf-page-en-light.png';
-import mushafDark from '@/assets/home/app/mushaf-page-en-dark.png';
-import surahs from '@/assets/home/app/quran-surahs-en-light.png';
-import surahsDark from '@/assets/home/app/quran-surahs-en-dark.png';
-import newProgram from '@/assets/home/app/new-program-en-light.png';
-import newProgramDark from '@/assets/home/app/new-program-en-dark.png';
-import reminders from '@/assets/home/app/reminders-en-light.png';
-import remindersDark from '@/assets/home/app/reminders-en-dark.png';
-import myCollections from '@/assets/home/app/my-collections-en-light.png';
-import myCollectionsDark from '@/assets/home/app/my-collections-en-dark.png';
-import myNotes from '@/assets/home/app/my-notes-en-light.png';
-import myNotesDark from '@/assets/home/app/my-notes-en-dark.png';
+import linesEn from '@/assets/home/app/read-lines-en.png';
+import linesAr from '@/assets/home/app/read-lines-ar.png';
+import scrollEn from '@/assets/home/app/read-scroll-en.png';
+import scrollAr from '@/assets/home/app/read-scroll-ar.png';
+import pageEn from '@/assets/home/app/read-page-en.png';
+import pageAr from '@/assets/home/app/read-page-ar.png';
+import mushafEn from '@/assets/home/app/mushaf-page-en-light.png';
+import mushafAr from '@/assets/home/app/mushaf-page-ar-light.png';
+import mushafDarkEn from '@/assets/home/app/mushaf-page-en-dark.png';
+import mushafDarkAr from '@/assets/home/app/mushaf-page-ar-dark.png';
+import surahsEn from '@/assets/home/app/quran-surahs-en-light.png';
+import surahsAr from '@/assets/home/app/quran-surahs-ar-light.png';
+import surahsDarkEn from '@/assets/home/app/quran-surahs-en-dark.png';
+import surahsDarkAr from '@/assets/home/app/quran-surahs-ar-dark.png';
+import newProgramEn from '@/assets/home/app/new-program-en-light.png';
+import newProgramAr from '@/assets/home/app/new-program-ar-light.png';
+import newProgramDarkEn from '@/assets/home/app/new-program-en-dark.png';
+import newProgramDarkAr from '@/assets/home/app/new-program-ar-dark.png';
+import remindersEn from '@/assets/home/app/reminders-en-light.png';
+import remindersAr from '@/assets/home/app/reminders-ar-light.png';
+import remindersDarkEn from '@/assets/home/app/reminders-en-dark.png';
+import remindersDarkAr from '@/assets/home/app/reminders-ar-dark.png';
+import myCollectionsEn from '@/assets/home/app/my-collections-en-light.png';
+import myCollectionsAr from '@/assets/home/app/my-collections-ar-light.png';
+import myCollectionsDarkEn from '@/assets/home/app/my-collections-en-dark.png';
+import myCollectionsDarkAr from '@/assets/home/app/my-collections-ar-dark.png';
+import myNotesEn from '@/assets/home/app/my-notes-en-light.png';
+import myNotesAr from '@/assets/home/app/my-notes-ar-light.png';
+import myNotesDarkEn from '@/assets/home/app/my-notes-en-dark.png';
+import myNotesDarkAr from '@/assets/home/app/my-notes-ar-dark.png';
 import appIcon from '@/assets/home/ui/app-icon-light.png';
 import rain from '@/assets/home/view/w-gentle-rain.jpg';
 import bread from '@/assets/home/view/bread-in-the-shade.jpg';
 import dunes from '@/assets/home/view/dunes-before-the-sun.jpg';
 import market from '@/assets/home/view/white-town.jpg';
 
-type Props = { lang: WebsiteLang };
-const s = website[Astro.props.lang].cards;
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const s = website[lang].cards;
+const shots = {
+	en: { lines: linesEn, scroll: scrollEn, page: pageEn, mushaf: mushafEn, mushafDark: mushafDarkEn, surahs: surahsEn, surahsDark: surahsDarkEn, newProgram: newProgramEn, newProgramDark: newProgramDarkEn, reminders: remindersEn, remindersDark: remindersDarkEn, myCollections: myCollectionsEn, myCollectionsDark: myCollectionsDarkEn, myNotes: myNotesEn, myNotesDark: myNotesDarkEn },
+	ar: { lines: linesAr, scroll: scrollAr, page: pageAr, mushaf: mushafAr, mushafDark: mushafDarkAr, surahs: surahsAr, surahsDark: surahsDarkAr, newProgram: newProgramAr, newProgramDark: newProgramDarkAr, reminders: remindersAr, remindersDark: remindersDarkAr, myCollections: myCollectionsAr, myCollectionsDark: myCollectionsDarkAr, myNotes: myNotesAr, myNotesDark: myNotesDarkAr },
+}[lang];
 const moments = [rain, bread, dunes, market];
 // The covers' own colours, in the corpus's order.
 const covers = [
@@ -50,16 +70,16 @@ const covers = [
 		<Image src={nightfall} alt="" class="ground" />
 		<h3>{s.one.title}</h3>
 		<p>{s.one.text}</p>
-		<div class="vis"><Phone src={lines} alt={s.one.alt} width={250} /></div>
+		<div class="vis"><Phone src={shots.lines} alt={s.one.alt} width={250} /></div>
 	</article>
 
 	<article class="card half ways">
 		<h3>{s.ways.title}</h3>
 		<p>{s.ways.text}</p>
 		<div class="vis">
-			<figure><figcaption>{s.ways.lines}</figcaption><Phone src={lines} alt={s.ways.linesAlt} width={176} /></figure>
-			<figure><figcaption>{s.ways.scroll}</figcaption><Phone src={scroll} alt={s.ways.scrollAlt} width={176} /></figure>
-			<figure><figcaption>{s.ways.page}</figcaption><Phone src={page} alt={s.ways.pageAlt} width={176} /></figure>
+			<figure><figcaption>{s.ways.lines}</figcaption><Phone src={shots.lines} alt={s.ways.linesAlt} width={176} /></figure>
+			<figure><figcaption>{s.ways.scroll}</figcaption><Phone src={shots.scroll} alt={s.ways.scrollAlt} width={176} /></figure>
+			<figure><figcaption>{s.ways.page}</figcaption><Phone src={shots.page} alt={s.ways.pageAlt} width={176} /></figure>
 		</div>
 	</article>
 
@@ -83,7 +103,7 @@ const covers = [
 					<div><strong>{s.remind.banner}</strong><br />{s.remind.bannerText}</div>
 					<span>{s.remind.now}</span>
 				</div>
-				<div class="settings"><Shot src={reminders} dark={remindersDark} alt={s.remind.alt} width={306} /></div>
+				<div class="settings"><Shot src={shots.reminders} dark={shots.remindersDark} alt={s.remind.alt} width={306} /></div>
 			</div>
 		</div>
 	</article>
@@ -103,8 +123,8 @@ const covers = [
 		<h3>{s.quran.title}</h3>
 		<p>{s.quran.text}</p>
 		<div class="vis">
-			<Phone src={mushaf} dark={mushafDark} alt={s.quran.pageAlt} width={220} />
-			<Phone src={surahs} dark={surahsDark} alt={s.quran.tabAlt} width={220} />
+			<Phone src={shots.mushaf} dark={shots.mushafDark} alt={s.quran.pageAlt} width={220} />
+			<Phone src={shots.surahs} dark={shots.surahsDark} alt={s.quran.tabAlt} width={220} />
 		</div>
 	</article>
 
@@ -113,9 +133,9 @@ const covers = [
 		<h3>{s.own.title}</h3>
 		<p>{s.own.text}</p>
 		<div class="vis">
-			<div class="tile"><Shot src={myCollections} dark={myCollectionsDark} alt={s.own.collectionsAlt} width={140} /></div>
-			<Phone src={newProgram} dark={newProgramDark} alt={s.own.alt} width={220} />
-			<div class="tile"><Shot src={myNotes} dark={myNotesDark} alt={s.own.notesAlt} width={140} /></div>
+			<div class="tile"><Shot src={shots.myCollections} dark={shots.myCollectionsDark} alt={s.own.collectionsAlt} width={140} /></div>
+			<Phone src={shots.newProgram} dark={shots.newProgramDark} alt={s.own.alt} width={220} />
+			<div class="tile"><Shot src={shots.myNotes} dark={shots.myNotesDark} alt={s.own.notesAlt} width={140} /></div>
 		</div>
 	</article>
 </section>

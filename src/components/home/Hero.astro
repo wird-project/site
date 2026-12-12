@@ -1,12 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import { Pause, Play } from '@lucide/astro';
-import { testflight, website, type WebsiteLang } from '@/i18n';
+import { locales, testflight, website, type Lang } from '@/i18n';
 import Phone from './Phone.astro';
 import { day } from './now';
 import icon from '@/assets/home/ui/testflight.png';
-import today from '@/assets/home/app/today-en-light.png';
-import todayDark from '@/assets/home/app/today-en-dark.png';
+import todayEn from '@/assets/home/app/today-en-light.png';
+import todayEnDark from '@/assets/home/app/today-en-dark.png';
+import todayAr from '@/assets/home/app/today-ar-light.png';
+import todayArDark from '@/assets/home/app/today-ar-dark.png';
 import orchard from '@/assets/home/window/orchard-in-dew.jpg';
 import greenDome from '@/assets/home/window/w-green-dome.jpg';
 import sunrise from '@/assets/home/window/terraced-sunrise.jpg';
@@ -17,9 +19,14 @@ import sunset from '@/assets/home/window/dome-sunset.jpg';
 import nightfall from '@/assets/home/window/dome-nightfall.jpg';
 import moon from '@/assets/home/window/moon-on-still-water.jpg';
 
-type Props = { lang: WebsiteLang };
+type Props = { lang: Lang };
 const { lang } = Astro.props;
 const s = website[lang].hero;
+// Where the Now cards stand on each screenshot, in points of the app's 402-wide screen.
+const { today, todayDark, shelf, cardTop } = {
+	en: { today: todayEn, todayDark: todayEnDark, shelf: 296, cardTop: 302 },
+	ar: { today: todayAr, todayDark: todayArDark, shelf: 305, cardTop: 311 },
+}[lang];
 const pictures = [orchard, greenDome, sunrise, midday, afternoon, lamps, sunset, nightfall, moon];
 ---
 
@@ -32,7 +39,7 @@ const pictures = [orchard, greenDome, sunrise, midday, afternoon, lamps, sunset,
 	</div>
 
 	<div class="scene">
-		<div class="view" id="now-scene" data-said={s.said} data-reading={s.reading}>
+		<div class="view" id="now-scene" data-said={s.said} data-reading={s.reading} data-locale={locales[lang]} style={`--shelf: ${shelf}; --card-top: ${cardTop}`}>
 			<div class="outside" aria-hidden="true"><div class="strip"></div></div>
 			<div class="edge start"></div>
 			<div class="edge end"></div>
@@ -89,6 +96,7 @@ const pictures = [orchard, greenDome, sunrise, midday, afternoon, lamps, sunset,
 	const inside = scene.querySelector<HTMLElement>('.inside')!;
 	const button = document.getElementById('now-pause') as HTMLButtonElement;
 	const template = document.getElementById('now-cards') as HTMLTemplateElement;
+	const digits = new Intl.NumberFormat(scene.dataset.locale);
 	const rtl = document.documentElement.dir === 'rtl';
 	const strips = [outside, inside].map((box) => box.querySelector<HTMLElement>('.strip')!);
 
@@ -129,7 +137,7 @@ const pictures = [orchard, greenDome, sunrise, midday, afternoon, lamps, sunset,
 					el.dataset.state = chip === 'until' && practice ? 'reading' : chip;
 					card.chip.textContent = chip === 'said' ? scene.dataset.said! : el.dataset[chip]!;
 					card.sub.textContent =
-						chip === 'starts' ? '' : chip === 'until' && practice ? scene.dataset.reading!.replace('{i}', String(practice)).replace('{n}', el.dataset.n!) : el.dataset.practices!;
+						chip === 'starts' ? '' : chip === 'until' && practice ? scene.dataset.reading!.replace('{i}', digits.format(practice)).replace('{n}', digits.format(Number(el.dataset.n))) : el.dataset.practices!;
 				}
 				if (place === Math.round(pos)) el.style.setProperty('--read', String(read));
 				// The app's own shelf shows nothing after Morning, so inside the phone the next cards appear too.
@@ -197,6 +205,9 @@ const pictures = [orchard, greenDome, sunrise, midday, afternoon, lamps, sunset,
 		line-height: 1.04;
 		letter-spacing: -0.04em !important;
 	}
+	:global([dir='rtl']) h1 {
+		font-size: 68px;
+	}
 	.copy .lede {
 		max-width: 640px;
 		margin: 24px auto 0;
@@ -243,14 +254,14 @@ const pictures = [orchard, greenDome, sunrise, midday, afternoon, lamps, sunset,
 		content: '';
 		position: absolute;
 		inset-inline: 0;
-		top: calc(296px * var(--k, 0));
+		top: calc(var(--shelf) * 1px * var(--k, 0));
 		height: calc(340px * var(--k, 0));
 		background: var(--w-ground);
 	}
 	.strip {
 		position: absolute;
 		left: 0;
-		top: calc(302px * var(--k, 0));
+		top: calc(var(--card-top) * 1px * var(--k, 0));
 		will-change: transform;
 	}
 	.edge {
@@ -386,6 +397,9 @@ const pictures = [orchard, greenDome, sunrise, midday, afternoon, lamps, sunset,
 			max-width: 330px;
 			font-size: 40px;
 			line-height: 1.06;
+		}
+		:global([dir='rtl']) h1 {
+			font-size: 36px;
 		}
 		.view {
 			--w: 250px;

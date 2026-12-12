@@ -3,10 +3,12 @@ import { Image } from 'astro:assets';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { ChevronRight } from '@lucide/astro';
 import Site from '@/layouts/Site.astro';
-import { github, website } from '@/i18n';
+import { github, langs, locales, website, type Lang } from '@/i18n';
 import palms from '@/assets/home/ground/crescent-over-palms.jpg';
 
-const lang = 'en';
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as Lang;
 const s = website[lang].openSourcePage;
 ---
 
@@ -49,7 +51,7 @@ const s = website[lang].openSourcePage;
 			</section>
 
 			<section class="repo">
-				<p class="name app">{s.appName} <span class="tag">{s.later}</span></p>
+				<p class="name app">{s.appName} <span class="tag later">{s.later}</span></p>
 				<h2>{s.app}</h2>
 				<p class="text">{s.appText}</p>
 			</section>
@@ -59,7 +61,7 @@ const s = website[lang].openSourcePage;
 			<h2 class="title">{s.how}</h2>
 			<ol class="steps">
 				{s.steps.map(([name, text], i) => (
-					<li><span class="n" aria-hidden="true">{i + 1}</span><strong>{name}</strong> {text}</li>
+					<li><span class="n" aria-hidden="true">{(i + 1).toLocaleString(locales[lang])}</span><strong>{name}</strong> {text}</li>
 				))}
 			</ol>
 		</section>
@@ -144,6 +146,9 @@ const s = website[lang].openSourcePage;
 		font-size: 13px;
 		font-weight: 600;
 		color: var(--w-text);
+	}
+	.later {
+		font-family: inherit;
 	}
 	.repo .link {
 		margin-top: auto;

@@ -1,9 +1,9 @@
 ---
 // The script in Site.astro answers the press. The glyph and the words say what a press gives.
 import { Moon, Sun } from '@lucide/astro';
-import { website, type WebsiteLang } from '@/i18n';
+import { website, type Lang } from '@/i18n';
 
-type Props = { lang: WebsiteLang; row?: boolean };
+type Props = { lang: Lang; row?: boolean };
 const { lang, row = false } = Astro.props;
 const s = website[lang];
 ---

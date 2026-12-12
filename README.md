@@ -2,7 +2,7 @@
 
 The website of [Wird](https://wird-project.com), an iPhone app that keeps your daily adhkar and Qurʾān, each at its time by the prayer times. This repo holds three things:
 
-- **The website**: the landing, contact, privacy and imprint pages, in English and Arabic (`/en/`, `/ar/`).
+- **The website**: the landing, open source, contact, privacy and imprint pages, in English and Arabic (`/en/`, `/ar/`).
 - **The contributor platform** (`/contribute/`, off in production until it launches): contributors sign in by email link,
   and their edits to the corpus go to GitHub through a GitHub App.
 - **The Qurʾān Worker** (`quran/`, on `api.wird-project.com`): serves the Qurʾān data to the iOS app behind App Attest.

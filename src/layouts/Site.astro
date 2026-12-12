@@ -1,15 +1,12 @@
 ---
 import '@/styles/site.css';
-import { getRelativeLocaleUrl } from 'astro:i18n';
 import Page from './Page.astro';
-import SiteHeader from '@/components/site/SiteHeader.astro';
-import SiteFooter from '@/components/site/SiteFooter.astro';
-import { website, type WebsiteLang } from '@/i18n';
+import Header from '@/components/site/Header.astro';
+import Footer from '@/components/site/Footer.astro';
+import { website, type Lang } from '@/i18n';
 
-type Props = { lang: WebsiteLang; path: string; title: string; description?: string };
+type Props = { lang: Lang; path: string; title: string; description?: string };
 const { lang, path, title, description } = Astro.props;
-// Arabic has no Open Source page yet.
-const arabic = getRelativeLocaleUrl('ar', path === 'open-source' ? '' : path);
 ---
 
 <Page title={title} description={description}>
@@ -58,11 +55,11 @@ const arabic = getRelativeLocaleUrl('ar', path === 'open-source' ? '' : path);
 	</script>
 	<div class="site">
 		<a class="skip btn" href="#main">{website[lang].skip}</a>
-		<SiteHeader lang={lang} path={path} arabic={arabic} />
+		<Header lang={lang} path={path} />
 		<main id="main" tabindex="-1" class="outline-none">
 			<slot />
 		</main>
-		<SiteFooter lang={lang} path={path} arabic={arabic} />
+		<Footer lang={lang} path={path} />
 	</div>
 </Page>
 

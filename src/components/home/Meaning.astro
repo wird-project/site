@@ -1,8 +1,8 @@
 ---
 import Mark from '@/components/site/Mark.astro';
-import { website, type WebsiteLang } from '@/i18n';
+import { website, type Lang } from '@/i18n';
 
-type Props = { lang: WebsiteLang };
+type Props = { lang: Lang };
 const s = website[Astro.props.lang].meaning;
 ---
 
@@ -15,7 +15,7 @@ const s = website[Astro.props.lang].meaning;
 			<p lang="ar" dir="rtl" class="arabic">
 				أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ
 			</p>
-			<p class="translation">{s.hadith}</p>
+			{s.hadith && <p class="translation">{s.hadith}</p>}
 		</blockquote>
 		<figcaption>{s.source.split(/(ﷺ)/).map((part) => (part === 'ﷺ' ? <span class="saw">{part}</span> : part))}</figcaption>
 	</figure>
