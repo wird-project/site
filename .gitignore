@@ -33,3 +33,11 @@ worker-configuration.d.ts
 # playwright cli
 .playwright/
 .playwright-cli/
+
+# skills without a licence to republish; `bunx skills install` restores them from skills-lock.json
+.claude/skills/better-auth-best-practices/
+.claude/skills/better-auth-security-best-practices/
+.claude/skills/create-auth/
+.claude/skills/email-and-password-best-practices/
+.claude/skills/organization-best-practices/
+.claude/skills/two-factor-authentication-best-practices/
