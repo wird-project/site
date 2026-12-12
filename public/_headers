@@ -1,0 +1,5 @@
+# The same headers are in src/middleware.ts, for the pages the Worker answers.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin

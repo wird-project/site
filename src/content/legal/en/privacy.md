@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 Wird is an iPhone app for adhkār and for reading the Qurʾān, and wird-project.com is its
@@ -49,9 +49,9 @@ device. With each download the app sends:
 - the key's identifier and a signature made with it;
 - which language of the text it wants, and a checksum of the copy it already has.
 
-We store the key's identifier, its public key, a counter of its uses, and the date it was created. This tells us
-nothing about who you are: it is not your name, email address, Apple Account or advertising identifier, and we
-cannot link it to you or to anything you do in the app. A new key is created whenever Wird is installed again.
+We store the key's identifier, its public key, a counter of its uses, the dates it was created and last used, and
+whether it comes from a development or a released copy of Wird. This tells us nothing about who you are: it is not
+your name, email address, Apple Account or advertising identifier, and we cannot link it to you or to anything you do in the app. A new key is created whenever Wird is installed again.
 We delete a key that has not been used for 12 months.
 
 As with any connection on the internet, your IP address reaches the server that answers. We use it only to deliver

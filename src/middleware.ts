@@ -1,6 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { getActionContext } from 'astro:actions';
-import { defineMiddleware } from 'astro:middleware';
+import { defineMiddleware, sequence } from 'astro:middleware';
 import { eq } from 'drizzle-orm';
 import { auth, db } from './auth';
 import { abilityFor } from './ability';
@@ -10,7 +10,16 @@ import { langs, type Lang } from './i18n';
 const contribute = /^\/([^/]+)\/contribute(?:\/(.*?))?\/?$/;
 const contributorOnly = /^\/(api\/|[^/]+\/contribute(\/|$))/;
 
-export const onRequest = defineMiddleware(async (ctx, next) => {
+// The same headers are in public/_headers, for the static pages.
+const secure = defineMiddleware(async (_, next) => {
+  const res = await next();
+  res.headers.set('X-Content-Type-Options', 'nosniff');
+  res.headers.set('X-Frame-Options', 'DENY');
+  res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  return res;
+});
+
+const route = defineMiddleware(async (ctx, next) => {
   const shortcut = ctx.url.pathname.match(/^\/(privacy|contact|imprint|open-source)\/?$/);
   if (shortcut) return ctx.redirect(`/${ctx.preferredLocale ?? 'en'}/${shortcut[1]}`, 302);
   if (env.CONTRIBUTE !== 'on') {
@@ -39,3 +48,5 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   ctx.locals.ability = abilityFor(session.user.email === env.OWNER_EMAIL, grants);
   return next();
 });
+
+export const onRequest = sequence(secure, route);
