@@ -1,41 +1,31 @@
 /* The website's ground and shared pieces. Tokens carry --w- because the platform's shadcn theme owns --accent and --secondary. */
 :root:has(.site) {
   color-scheme: light dark;
-  --w-ground: #ffffff;
-  --w-surface: #f2f2f7;
-  --w-surface-raised: #ffffff;
-  --w-text: #1c1c1e;
-  --w-headline: #000000;
-  --w-secondary: #6e6e73;
-  --w-hairline: rgb(60 60 67 / 0.14);
+  --w-ground: light-dark(#ffffff, #000000);
+  --w-surface: light-dark(#f2f2f7, #1c1c1e);
+  --w-surface-raised: light-dark(#ffffff, #2c2c2e);
+  --w-text: light-dark(#1c1c1e, #f2f2f7);
+  --w-headline: light-dark(#000000, #ffffff);
+  --w-secondary: light-dark(#6e6e73, #a1a1a6);
+  --w-hairline: light-dark(rgb(60 60 67 / 0.14), rgb(255 255 255 / 0.14));
   --w-field-edge: #8e8e93;
-  --w-accent: #856d46;
-  --w-on-accent: #ffffff;
-  --w-accent-text: #665335;
-  --w-red: #d70015;
-  --w-shadow: 0 24px 48px rgb(0 0 0 / 0.14), 0 6px 14px rgb(0 0 0 / 0.08);
-  --w-edge: transparent;
+  --w-accent: light-dark(#856d46, #c2a777);
+  --w-on-accent: light-dark(#ffffff, #000000);
+  --w-accent-text: light-dark(#665335, #c2a777);
+  --w-red: light-dark(#d70015, #ff453a);
+  --w-shadow: 0 24px 48px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.6)), 0 6px 14px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.4));
+  --w-edge: light-dark(transparent, rgb(255 255 255 / 0.1));
   --w-gutter: 24px;
   --w-r-card: 32px;
   --w-sans: -apple-system, BlinkMacSystemFont, var(--font-inter), sans-serif;
   --w-mono: ui-monospace, Menlo, monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root:has(.site) {
-    --w-ground: #000000;
-    --w-surface: #1c1c1e;
-    --w-surface-raised: #2c2c2e;
-    --w-text: #f2f2f7;
-    --w-headline: #ffffff;
-    --w-secondary: #a1a1a6;
-    --w-hairline: rgb(255 255 255 / 0.14);
-    --w-accent: #c2a777;
-    --w-on-accent: #000000;
-    --w-accent-text: #c2a777;
-    --w-red: #ff453a;
-    --w-shadow: 0 24px 48px rgb(0 0 0 / 0.6), 0 6px 14px rgb(0 0 0 / 0.4);
-    --w-edge: rgb(255 255 255 / 0.1);
-  }
+/* Set by the theme script in Site.astro; without it the page follows the device. */
+:root[data-scheme='light']:has(.site) {
+  color-scheme: light;
+}
+:root[data-scheme='dark']:has(.site) {
+  color-scheme: dark;
 }
 @media (max-width: 767px) {
   :root:has(.site) {
@@ -73,6 +63,7 @@ body:has(> .site) {
     font-size: 17px;
     line-height: 22px;
     font-weight: 600;
+    letter-spacing: 0;
     color: var(--w-accent-text);
   }
   & .lede {
@@ -122,6 +113,15 @@ body:has(> .site) {
     min-height: 44px;
     padding: 0 20px;
     font-size: 15px;
+  }
+  & .btn-big {
+    min-height: 56px;
+    padding-inline: 18px 30px;
+    font-size: 18px;
+
+    & img {
+      border-radius: 6px;
+    }
   }
   & .brand {
     display: inline-flex;

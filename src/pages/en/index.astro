@@ -1,0 +1,21 @@
+---
+import { Font } from 'astro:assets';
+import Site from '@/layouts/Site.astro';
+import { website } from '@/i18n';
+import Hero from '@/components/home/Hero.astro';
+import Features from '@/components/home/Features.astro';
+import Meaning from '@/components/home/Meaning.astro';
+import Closing from '@/components/home/Closing.astro';
+import Join from '@/components/home/Join.astro';
+
+const lang = 'en';
+---
+
+<Site lang={lang} path="" title={website[lang].title} description={website[lang].description}>
+	<Font slot="head" cssVariable="--font-amiri" />
+	<Hero lang={lang} />
+	<Features lang={lang} />
+	<Meaning lang={lang} />
+	<Closing lang={lang} />
+	<Join lang={lang} />
+</Site>

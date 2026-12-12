@@ -1,0 +1,402 @@
+---
+import { Image } from 'astro:assets';
+import { website, type WebsiteLang } from '@/i18n';
+import Phone from './Phone.astro';
+import Shot from './Shot.astro';
+import nightfall from '@/assets/home/ground/dome-nightfall.jpg';
+import sunrise from '@/assets/home/ground/terraced-sunrise.jpg';
+import whiteTown from '@/assets/home/ground/white-town.jpg';
+import lines from '@/assets/home/app/read-lines-en.png';
+import scroll from '@/assets/home/app/read-scroll-en.png';
+import page from '@/assets/home/app/read-page-en.png';
+import mushaf from '@/assets/home/app/mushaf-page-en-light.png';
+import mushafDark from '@/assets/home/app/mushaf-page-en-dark.png';
+import surahs from '@/assets/home/app/quran-surahs-en-light.png';
+import surahsDark from '@/assets/home/app/quran-surahs-en-dark.png';
+import newProgram from '@/assets/home/app/new-program-en-light.png';
+import newProgramDark from '@/assets/home/app/new-program-en-dark.png';
+import reminders from '@/assets/home/app/reminders-en-light.png';
+import remindersDark from '@/assets/home/app/reminders-en-dark.png';
+import myCollections from '@/assets/home/app/my-collections-en-light.png';
+import myCollectionsDark from '@/assets/home/app/my-collections-en-dark.png';
+import myNotes from '@/assets/home/app/my-notes-en-light.png';
+import myNotesDark from '@/assets/home/app/my-notes-en-dark.png';
+import appIcon from '@/assets/home/ui/app-icon-light.png';
+import rain from '@/assets/home/view/w-gentle-rain.jpg';
+import bread from '@/assets/home/view/bread-in-the-shade.jpg';
+import dunes from '@/assets/home/view/dunes-before-the-sun.jpg';
+import market from '@/assets/home/view/white-town.jpg';
+
+type Props = { lang: WebsiteLang };
+const s = website[Astro.props.lang].cards;
+const moments = [rain, bread, dunes, market];
+// The covers' own colours, in the corpus's order.
+const covers = [
+	'#1c3a6b',
+	'#00615f',
+	'#855400',
+	'#415a1e',
+	'linear-gradient(#6a4714, #47362a)',
+	'#80514c',
+	'#96401a',
+	'#34495e',
+	'#5a2a73',
+	'linear-gradient(#f6efe2, #eadfcb)',
+];
+---
+
+<section id="features" class="frame">
+	<article class="card half picture one">
+		<Image src={nightfall} alt="" class="ground" />
+		<h3>{s.one.title}</h3>
+		<p>{s.one.text}</p>
+		<div class="vis"><Phone src={lines} alt={s.one.alt} width={250} /></div>
+	</article>
+
+	<article class="card half ways">
+		<h3>{s.ways.title}</h3>
+		<p>{s.ways.text}</p>
+		<div class="vis">
+			<figure><figcaption>{s.ways.lines}</figcaption><Phone src={lines} alt={s.ways.linesAlt} width={176} /></figure>
+			<figure><figcaption>{s.ways.scroll}</figcaption><Phone src={scroll} alt={s.ways.scrollAlt} width={176} /></figure>
+			<figure><figcaption>{s.ways.page}</figcaption><Phone src={page} alt={s.ways.pageAlt} width={176} /></figure>
+		</div>
+	</article>
+
+	<article class="card third">
+		<h3>{s.happens.title}</h3>
+		<p>{s.happens.text}</p>
+		<div class="vis">
+			<ul class="moments">
+				{s.happens.moments.map((name, i) => <li><Image src={moments[i]} alt="" width={160} densities={[1, 2]} format="webp" /><span>{name}</span></li>)}
+			</ul>
+		</div>
+	</article>
+
+	<article class="card third">
+		<h3>{s.remind.title}</h3>
+		<p>{s.remind.text}</p>
+		<div class="vis">
+			<div class="remind">
+				<div class="banner">
+					<Image src={appIcon} alt="" width={34} densities={[1, 2, 3]} format="webp" />
+					<div><strong>{s.remind.banner}</strong><br />{s.remind.bannerText}</div>
+					<span>{s.remind.now}</span>
+				</div>
+				<div class="settings"><Shot src={reminders} dark={remindersDark} alt={s.remind.alt} width={306} /></div>
+			</div>
+		</div>
+	</article>
+
+	<article class="card third">
+		<h3>{s.collections.title}</h3>
+		<p>{s.collections.text}</p>
+		<div class="vis">
+			<ul class="covers">
+				{s.collections.names.map((name, i) => <li class:list={{ light: i === 9 }} style={{ background: covers[i] }}>{name}</li>)}
+			</ul>
+		</div>
+	</article>
+
+	<article class="card half picture quran">
+		<Image src={sunrise} alt="" class="ground" />
+		<h3>{s.quran.title}</h3>
+		<p>{s.quran.text}</p>
+		<div class="vis">
+			<Phone src={mushaf} dark={mushafDark} alt={s.quran.pageAlt} width={220} />
+			<Phone src={surahs} dark={surahsDark} alt={s.quran.tabAlt} width={220} />
+		</div>
+	</article>
+
+	<article class="card half picture own">
+		<Image src={whiteTown} alt="" class="ground" />
+		<h3>{s.own.title}</h3>
+		<p>{s.own.text}</p>
+		<div class="vis">
+			<div class="tile"><Shot src={myCollections} dark={myCollectionsDark} alt={s.own.collectionsAlt} width={140} /></div>
+			<Phone src={newProgram} dark={newProgramDark} alt={s.own.alt} width={220} />
+			<div class="tile"><Shot src={myNotes} dark={myNotesDark} alt={s.own.notesAlt} width={140} /></div>
+		</div>
+	</article>
+</section>
+
+<style>
+	section {
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		gap: 20px;
+		padding-top: 64px;
+	}
+	.half {
+		grid-column: span 6;
+		height: 560px;
+	}
+	.third {
+		grid-column: span 4;
+	}
+	.card {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		overflow: hidden;
+		padding: 40px 40px 0;
+		border-radius: var(--w-r-card);
+		background: var(--w-surface);
+		text-align: center;
+	}
+	.third {
+		padding-bottom: 40px;
+	}
+	h3 {
+		font-size: 32px;
+		line-height: 38px;
+		letter-spacing: -0.025em !important;
+	}
+	.card > :is(h3, p) {
+		flex: none;
+	}
+	.card > p {
+		max-width: 460px;
+		margin-top: 8px;
+		line-height: 25px;
+		color: var(--w-secondary);
+	}
+	/* Phones in a pair of cards start on one line, whatever the length of the text. */
+	.half > p {
+		min-height: 50px;
+	}
+	.quran > p,
+	.own > p {
+		min-height: 75px;
+	}
+	.vis {
+		flex: none;
+		display: flex;
+		justify-content: center;
+		align-items: flex-start;
+		gap: 24px;
+		width: 100%;
+		margin-top: 40px;
+	}
+	.third .vis {
+		margin-top: auto;
+		padding-top: 40px;
+	}
+
+	.picture :is(h3, p) {
+		color: #ffffff;
+	}
+	.ground {
+		position: absolute;
+		inset: 0;
+		z-index: -2;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.picture::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: rgb(0 0 0 / 0.3);
+	}
+	/* White Town is a light picture: darker behind the text. */
+	.own::before {
+		background: linear-gradient(rgb(0 0 0 / 0.48) 42%, rgb(0 0 0 / 0.22));
+	}
+
+	.ways,
+	.own {
+		padding-inline: 20px;
+	}
+	.ways .vis {
+		gap: 8px;
+	}
+	figcaption {
+		margin-bottom: 12px;
+		font-size: 15px;
+		line-height: 20px;
+		font-weight: 600;
+	}
+	.own .vis {
+		gap: 20px;
+	}
+	.tile {
+		flex: none;
+		width: 140px;
+		margin-top: 96px;
+		overflow: hidden;
+		border: 1px solid var(--w-edge);
+		border-radius: 20px;
+		box-shadow: var(--w-shadow);
+	}
+
+	.moments,
+	.covers,
+	.remind {
+		width: 306px;
+		max-width: 100%;
+	}
+	.moments,
+	.covers {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 10px;
+	}
+	.moments li {
+		position: relative;
+		height: 150px;
+		overflow: hidden;
+		border-radius: 18px;
+		background: #222222;
+	}
+	.moments img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.moments span {
+		position: absolute;
+		inset: auto 0 0;
+		padding: 40px 12px 10px;
+		background: linear-gradient(transparent, rgb(0 0 0 / 0.6) 55%, rgb(0 0 0 / 0.76));
+		font-size: 15px;
+		line-height: 19px;
+		font-weight: 600;
+		text-align: start;
+		color: #ffffff;
+	}
+	.covers li {
+		position: relative;
+		display: grid;
+		place-items: center;
+		height: 54px;
+		padding-inline: 16px 8px;
+		border: 1px solid var(--w-edge);
+		border-start-start-radius: 4px;
+		border-end-start-radius: 4px;
+		border-start-end-radius: 12px;
+		border-end-end-radius: 12px;
+		font-size: 12px;
+		line-height: 15px;
+		font-weight: 600;
+		text-wrap: balance;
+		color: #ffffff;
+	}
+	.covers .light {
+		color: #47362a;
+	}
+	.covers li::before {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 7px;
+		width: 1px;
+		background: rgb(0 0 0 / 0.22);
+	}
+	.remind {
+		display: grid;
+		gap: 16px;
+	}
+	.banner {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		height: 55px;
+		padding-inline: 10px 14px;
+		border-radius: 19px;
+		background: linear-gradient(90deg, #3f3b4a, #5c5c6e 45%, #565b68 62%, #666673);
+		box-shadow: var(--w-shadow);
+		font-size: 13px;
+		line-height: 17px;
+		text-align: start;
+		color: #ffffff;
+	}
+	.banner img {
+		width: 34px;
+		border-radius: 8px;
+	}
+	.banner div {
+		flex: 1;
+	}
+	.banner strong {
+		font-weight: 600;
+	}
+	.banner span {
+		align-self: flex-start;
+		margin-top: 9px;
+		font-size: 12px;
+	}
+	.settings {
+		overflow: hidden;
+		border: 1px solid var(--w-edge);
+		border-radius: 22px;
+		box-shadow: var(--w-shadow);
+	}
+
+	@media (max-width: 1199px) {
+		section {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 16px;
+		}
+		.half,
+		.third {
+			grid-column: auto;
+		}
+	}
+	@media (max-width: 767px) {
+		section {
+			padding-top: 48px;
+		}
+		.card {
+			height: auto;
+			padding: 32px 24px 40px;
+		}
+		.one,
+		.quran,
+		.own {
+			height: 500px;
+			padding-bottom: 0;
+		}
+		h3 {
+			font-size: 28px;
+			line-height: 34px;
+		}
+		.card > p {
+			min-height: 0;
+			font-size: 16px;
+			line-height: 23px;
+		}
+		.vis,
+		.third .vis {
+			margin-top: 24px;
+			padding-top: 0;
+		}
+		.one,
+		.own {
+			--w: 220px;
+		}
+		.ways {
+			--w: 92px;
+		}
+		.ways .vis {
+			gap: 12px;
+		}
+		.quran {
+			--w: 140px;
+		}
+		.quran .vis {
+			gap: 16px;
+		}
+		.quran {
+			height: auto;
+			max-height: 480px;
+		}
+		.tile {
+			display: none;
+		}
+	}
+</style>

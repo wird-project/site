@@ -43,6 +43,9 @@ const invalid = isInputError(result?.error) ? result.error.fields : {};
 							<Textarea id="message" name="message" required maxLength={5000} rows={6} aria-invalid={invalid.message ? true : undefined} />
 						</div>
 						<div class="cf-turnstile" data-sitekey={env.TURNSTILE_SITE_KEY} data-language={lang}></div>
+						<script is:inline>
+							document.querySelector('.cf-turnstile').dataset.theme = document.documentElement.dataset.scheme;
+						</script>
 						<div class="send">
 							<button type="submit" class="btn">{s.send}</button>
 							<p class="note">{s.note} <a href={getRelativeLocaleUrl(lang, 'privacy')}>{website[lang].privacy}</a></p>

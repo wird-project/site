@@ -1,0 +1,25 @@
+---
+// A picture of the app, with its dark version where the two differ. Astro's <Picture> can't switch on the colour scheme.
+import { getImage } from 'astro:assets';
+
+type Props = { src: ImageMetadata; dark?: ImageMetadata; alt: string; width: number; eager?: boolean };
+const { src, dark, alt, width, eager = false } = Astro.props;
+const densities = [1, 2, 3].filter((d) => d === 1 || width * d <= src.width);
+const set = async (image: ImageMetadata) =>
+	(await Promise.all(densities.map(async (d) => `${(await getImage({ src: image, width: width * d, format: 'webp' })).src} ${d}x`))).join(', ');
+const light = await set(src);
+---
+
+<picture>
+	{dark && <source data-dark media="(prefers-color-scheme: dark)" srcset={await set(dark)} />}
+	<img
+		src={light.split(' ')[0]}
+		srcset={light}
+		alt={alt}
+		width={width}
+		height={Math.round((width * src.height) / src.width)}
+		loading={eager ? 'eager' : 'lazy'}
+		fetchpriority={eager ? 'high' : undefined}
+		decoding="async"
+	/>
+</picture>

@@ -1,11 +1,12 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { Menu } from '@lucide/astro';
-import { testflight, website, type WebsiteLang } from '@/i18n';
+import { langNames, testflight, website, type WebsiteLang } from '@/i18n';
 import Mark from './Mark.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
 
-type Props = { lang: WebsiteLang; path: string };
-const { lang, path } = Astro.props;
+type Props = { lang: WebsiteLang; path: string; arabic: string };
+const { lang, path, arabic } = Astro.props;
 const s = website[lang];
 const links = [
 	{ href: `${getRelativeLocaleUrl(lang)}#features`, text: s.features },
@@ -21,12 +22,16 @@ const links = [
 			{links.map((l) => <a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.text}</a>)}
 		</nav>
 		<div class="end">
+			<a class="language" href={arabic} hreflang="ar" lang="ar" dir="rtl">{langNames.ar}</a>
+			<div class="switch"><ThemeSwitch lang={lang} /></div>
 			<a class="btn btn-small" href={testflight}>{s.joinShort}</a>
 			<button type="button" class="menu-button" popovertarget="menu" aria-label={s.menu}><Menu size={22} aria-hidden="true" /></button>
 		</div>
 	</div>
 	<nav id="menu" popover aria-label={s.mainNav}>
 		{links.map((l) => <a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.text}</a>)}
+		<a href={arabic} hreflang="ar" lang="ar">{langNames.ar}</a>
+		<ThemeSwitch lang={lang} row />
 	</nav>
 </header>
 
@@ -74,6 +79,20 @@ const links = [
 		align-items: center;
 		gap: 8px;
 	}
+	.language {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding-inline: 12px;
+		font-size: 15px;
+		font-weight: 500;
+	}
+	.language:hover {
+		color: var(--w-accent-text);
+	}
+	.switch {
+		margin-inline-end: 4px;
+	}
 	.menu-button {
 		display: none;
 		width: 44px;
@@ -103,6 +122,8 @@ const links = [
 		border-top: 1px solid var(--w-hairline);
 	}
 	@media (max-width: 767px) {
+		.language,
+		.switch,
 		.wide {
 			display: none;
 		}

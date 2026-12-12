@@ -1,0 +1,128 @@
+---
+import { Image } from 'astro:assets';
+import { testflight, website, type WebsiteLang } from '@/i18n';
+import palms from '@/assets/home/ground/crescent-over-palms.jpg';
+import appIcon from '@/assets/home/ui/app-icon-dark.png';
+import icon from '@/assets/home/ui/testflight.png';
+
+type Props = { lang: WebsiteLang };
+const s = website[Astro.props.lang].join;
+---
+
+<section class="frame">
+	<div class="card">
+		<Image src={palms} alt="" class="ground" />
+		<Image src={appIcon} alt="" width={96} densities={[1, 2, 3]} format="webp" class="app-icon" />
+		<h2>{s.title}</h2>
+		<p>{s.text}</p>
+		<ol>
+			{s.steps.map((step, i) => <li><span aria-hidden="true">{i + 1}</span>{step}</li>)}
+		</ol>
+		<a class="btn btn-big" href={testflight}><Image src={icon} alt="" width={26} densities={[1, 2, 3]} />{s.button}</a>
+	</div>
+</section>
+
+<style>
+	section {
+		padding-block: 160px;
+	}
+	.card {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		overflow: hidden;
+		padding: 96px 64px;
+		border-radius: var(--w-r-card);
+		background: #0b0b0c;
+		text-align: center;
+		color: #ffffff;
+	}
+	.ground {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: brightness(0.7);
+	}
+	.app-icon {
+		border: 1px solid rgb(255 255 255 / 0.18);
+		border-radius: 22px;
+	}
+	h2 {
+		margin-top: 24px;
+		font-size: 60px;
+		line-height: 1.05;
+		color: #ffffff !important;
+	}
+	p {
+		margin-top: 16px;
+		font-size: 21px;
+		line-height: 28px;
+	}
+	ol {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 20px;
+		width: 100%;
+		max-width: 960px;
+		margin-top: 64px;
+	}
+	li {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 16px;
+		padding: 32px 24px;
+		border: 1px solid rgb(255 255 255 / 0.16);
+		border-radius: 24px;
+		background: rgb(0 0 0 / 0.36);
+		line-height: 24px;
+	}
+	li span {
+		width: 40px;
+		border-radius: 999px;
+		background: #c2a777;
+		color: #000000;
+		font-size: 18px;
+		line-height: 40px;
+		font-weight: 700;
+	}
+	.card .btn {
+		margin-top: 40px;
+		background: #c2a777;
+		color: #000000;
+	}
+	.card .btn:focus-visible {
+		outline-color: #ffffff;
+	}
+	@media (max-width: 767px) {
+		section {
+			padding-block: 96px;
+		}
+		.card {
+			padding: 40px 24px;
+		}
+		.app-icon {
+			width: 72px;
+			border-radius: 16px;
+		}
+		h2 {
+			font-size: 46px;
+		}
+		p {
+			font-size: 19px;
+		}
+		ol {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 16px;
+			margin-top: 40px;
+		}
+		li {
+			padding: 24px;
+		}
+	}
+</style>

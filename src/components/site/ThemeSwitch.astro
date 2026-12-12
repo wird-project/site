@@ -1,0 +1,85 @@
+---
+// The script in Site.astro answers the press. The glyph and the words say what a press gives.
+import { Moon, Sun } from '@lucide/astro';
+import { website, type WebsiteLang } from '@/i18n';
+
+type Props = { lang: WebsiteLang; row?: boolean };
+const { lang, row = false } = Astro.props;
+const s = website[lang];
+---
+
+<button type="button" class:list={{ row }} data-theme-switch data-to-dark={s.toDark} data-to-light={s.toLight}>
+	<span class:list={['to-dark', { 'sr-only': !row }]}>{s.toDark}</span>
+	<span class:list={['to-light', { 'sr-only': !row }]}>{s.toLight}</span>
+	<span class="glyph" aria-hidden="true">
+		<Moon size={20} stroke-width={1.75} class="moon" />
+		<Sun size={20} stroke-width={1.75} class="sun" />
+	</span>
+</button>
+
+<style>
+	button {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		color: var(--w-secondary);
+		cursor: pointer;
+	}
+	.glyph {
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		border-radius: 999px;
+	}
+	.glyph :global(svg) {
+		grid-area: 1 / 1;
+	}
+	button:not(.row):is(:hover, :active) {
+		color: var(--w-headline);
+	}
+	button:not(.row):is(:hover, :active) .glyph {
+		background: var(--w-surface);
+	}
+	button:not(.row):focus-visible {
+		outline: 2px solid var(--w-accent) !important;
+		outline-offset: 2px !important;
+		border-radius: 999px !important;
+	}
+	.row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		height: auto;
+		min-height: 52px;
+		border-top: 1px solid var(--w-hairline);
+		font-weight: 600;
+		text-align: start;
+		color: var(--w-text);
+	}
+	.row .glyph {
+		width: 20px;
+		color: var(--w-secondary);
+	}
+	:global([data-scheme='dark']) .to-dark,
+	:global([data-scheme='light']) .to-light {
+		display: none;
+	}
+	:global([data-scheme='dark']) .glyph :global(.moon),
+	:global([data-scheme='light']) .glyph :global(.sun) {
+		opacity: 0;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.glyph :global(svg) {
+			transition: opacity 150ms;
+		}
+	}
+	@media (scripting: none) {
+		button {
+			display: none;
+		}
+	}
+</style>

@@ -1,5 +1,6 @@
 ---
 import '@/styles/site.css';
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import Page from './Page.astro';
 import SiteHeader from '@/components/site/SiteHeader.astro';
 import SiteFooter from '@/components/site/SiteFooter.astro';
@@ -7,17 +8,61 @@ import { website, type WebsiteLang } from '@/i18n';
 
 type Props = { lang: WebsiteLang; path: string; title: string; description?: string };
 const { lang, path, title, description } = Astro.props;
+// Arabic has no Open Source page yet.
+const arabic = getRelativeLocaleUrl('ar', path === 'open-source' ? '' : path);
 ---
 
 <Page title={title} description={description}>
 	<slot name="head" slot="head" />
+	<script is:inline slot="head">
+		// Before the first paint: the visitor's own choice of theme, or the device's.
+		(() => {
+			const root = document.documentElement;
+			const device = matchMedia('(prefers-color-scheme: dark)');
+			const deviceScheme = () => (device.matches ? 'dark' : 'light');
+			let choice = null;
+			try {
+				choice = localStorage.getItem('theme');
+			} catch {}
+
+			function apply() {
+				const scheme = choice ?? deviceScheme();
+				root.dataset.scheme = scheme;
+				const media = scheme === deviceScheme() ? '(prefers-color-scheme: dark)' : scheme === 'dark' ? 'all' : 'not all';
+				for (const source of document.querySelectorAll('source[data-dark]')) if (source.media !== media) source.media = media;
+				for (const button of document.querySelectorAll('[data-theme-switch]')) button.title = scheme === 'dark' ? button.dataset.toLight : button.dataset.toDark;
+			}
+
+			apply();
+			// Screenshots take the chosen theme as they are parsed, before they are drawn.
+			const parsing = new MutationObserver(apply);
+			parsing.observe(root, { childList: true, subtree: true });
+			document.addEventListener('DOMContentLoaded', () => {
+				parsing.disconnect();
+				apply();
+			});
+			device.addEventListener('change', apply);
+
+			document.addEventListener('click', (e) => {
+				if (!e.target.closest('[data-theme-switch]')) return;
+				const next = root.dataset.scheme === 'dark' ? 'light' : 'dark';
+				// Back on the device's own theme: forget the choice, and follow the device again.
+				choice = next === deviceScheme() ? null : next;
+				try {
+					if (choice) localStorage.setItem('theme', choice);
+					else localStorage.removeItem('theme');
+				} catch {}
+				apply();
+			});
+		})();
+	</script>
 	<div class="site">
 		<a class="skip btn" href="#main">{website[lang].skip}</a>
-		<SiteHeader lang={lang} path={path} />
+		<SiteHeader lang={lang} path={path} arabic={arabic} />
 		<main id="main" tabindex="-1" class="outline-none">
 			<slot />
 		</main>
-		<SiteFooter lang={lang} path={path} />
+		<SiteFooter lang={lang} path={path} arabic={arabic} />
 	</div>
 </Page>
 
