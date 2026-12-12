@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { Pause, Play } from '@lucide/astro';
-import { locales, testflight, website, type Lang } from '@/i18n';
+import { locales, website, type Lang } from '@/i18n';
 import Phone from './Phone.astro';
 import { day } from './now';
 import icon from '@/assets/home/ui/testflight.png';
@@ -34,7 +34,8 @@ const pictures = [orchard, greenDome, sunrise, midday, afternoon, lamps, sunset,
 	<div class="frame copy">
 		<h1>{s.title}</h1>
 		<p class="lede">{s.lede}</p>
-		<a class="btn btn-big" href={testflight}><Image src={icon} alt="" width={26} densities={[1, 2, 3]} loading="eager" />{website[lang].joinLong}</a>
+		<p class="in-review">{website[lang].inReview}</p>
+		<a class="btn btn-big" role="link" aria-disabled="true"><Image src={icon} alt="" width={26} densities={[1, 2, 3]} loading="eager" />{website[lang].joinLong}</a>
 		<p class="note">{s.note}</p>
 	</div>
 
@@ -213,7 +214,7 @@ const pictures = [orchard, greenDome, sunrise, midday, afternoon, lamps, sunset,
 		margin: 24px auto 0;
 	}
 	.copy .btn {
-		margin-top: 40px;
+		margin-top: 12px;
 	}
 	.note {
 		margin-top: 16px;

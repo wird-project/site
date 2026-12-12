@@ -62,6 +62,7 @@ const websiteEn = {
   title: 'Wird: your daily portion of Qur’an and adhkar',
   description: 'Wird keeps your daily adhkar and Qur’an, each at its time by the prayer times. For iPhone, in Arabic and English.',
   joinLong: 'Join the beta on TestFlight',
+  inReview: 'The beta is currently being reviewed by Apple.',
   hero: {
     title: 'A wird is your daily portion of Qur’an and adhkar',
     lede: 'Wird is an iPhone app that keeps your wird: set by the prayer times, each part brought to you when its time comes.',
@@ -241,6 +242,7 @@ const websiteAr: typeof websiteEn = {
   title: 'وِرد: نصيبك اليومي من القرآن والأذكار',
   description: 'وِرد يحفظ لك أذكارك وقرآنك كل يوم، كلٌّ في وقته على مواقيت الصلاة. لجهاز iPhone، بالعربية والإنجليزية.',
   joinLong: 'جرّب الإصدار التجريبي عبر TestFlight',
+  inReview: 'الإصدار التجريبي قيد المراجعة لدى Apple حاليًا.',
   hero: {
     title: 'الوِرد نصيبك اليومي من القرآن والأذكار',
     lede: 'تطبيق وِرد يرتّب أذكارك وقرآنك على مواقيت الصلاة، ويأتيك كلٌّ منها إذا حان وقته.',
@@ -401,5 +403,6 @@ const websiteAr: typeof websiteEn = {
 
 export const website: Record<Lang, typeof websiteEn> = { en: websiteEn, ar: websiteAr };
 
+// Unused while Apple reviews the beta: the join buttons are disabled until then.
 export const testflight = 'https://testflight.apple.com/join/pByy2ydV';
 export const github = 'https://github.com/wird-project';

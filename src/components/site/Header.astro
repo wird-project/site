@@ -1,7 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { Menu } from '@lucide/astro';
-import { langNames, langs, testflight, website, type Lang } from '@/i18n';
+import { langNames, langs, website, type Lang } from '@/i18n';
 import Mark from './Mark.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 
@@ -25,7 +25,7 @@ const links = [
 		<div class="end">
 			<a class="language" href={getRelativeLocaleUrl(other, path)} hreflang={other} lang={other}>{langNames[other]}</a>
 			<div class="switch"><ThemeSwitch lang={lang} /></div>
-			<a class="btn btn-small" href={testflight}>{s.joinShort}</a>
+			<a class="btn btn-small" role="link" aria-disabled="true" title={s.inReview}>{s.joinShort}</a>
 			<button type="button" class="menu-button" popovertarget="menu" aria-label={s.menu}><Menu size={22} aria-hidden="true" /></button>
 		</div>
 	</div>

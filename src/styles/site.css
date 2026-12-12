@@ -108,6 +108,17 @@ body:has(> .site) {
     &:hover {
       filter: brightness(1.08);
     }
+    &[aria-disabled='true'] {
+      opacity: 0.5;
+      filter: none;
+      cursor: not-allowed;
+    }
+  }
+  & .in-review {
+    margin-top: 40px;
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 600;
   }
   & .btn-small {
     min-height: 44px;

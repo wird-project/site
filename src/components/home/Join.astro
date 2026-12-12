@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { locales, testflight, website, type Lang } from '@/i18n';
+import { locales, website, type Lang } from '@/i18n';
 import palms from '@/assets/home/ground/crescent-over-palms.jpg';
 import appIcon from '@/assets/home/ui/app-icon-dark.png';
 import icon from '@/assets/home/ui/testflight.png';
@@ -19,7 +19,8 @@ const s = website[lang].join;
 		<ol>
 			{s.steps.map((step, i) => <li><span aria-hidden="true">{(i + 1).toLocaleString(locales[lang])}</span>{step}</li>)}
 		</ol>
-		<a class="btn btn-big" href={testflight}><Image src={icon} alt="" width={26} densities={[1, 2, 3]} />{s.button}</a>
+		<p class="in-review">{website[lang].inReview}</p>
+		<a class="btn btn-big" role="link" aria-disabled="true"><Image src={icon} alt="" width={26} densities={[1, 2, 3]} />{s.button}</a>
 	</div>
 </section>
 
@@ -93,7 +94,7 @@ const s = website[lang].join;
 		font-weight: 700;
 	}
 	.card .btn {
-		margin-top: 40px;
+		margin-top: 12px;
 		background: #c2a777;
 		color: #000000;
 	}
