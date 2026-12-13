@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 Wird is an iPhone app for adhkār and for reading the Qurʾān, and wird-project.com is its
@@ -37,10 +37,20 @@ know when or whether you receive them. You can turn them off in the app or in iP
 
 **Sharing.** When you tap Share, the text goes only where you send it, through Apple's share sheet.
 
+**Data about your faith.** What you read, count and write in Wird can say something about your faith. The GDPR and
+other privacy laws treat that as sensitive personal data. It stays on your iPhone, and we do not receive, collect or
+use it. If a feature ever needed it to leave your iPhone, we would first ask for your explicit consent, separately from
+the Terms of Use.
+
 ## The Qurʾān download
 
 The app downloads the Qurʾān's text from our server, `api.wird-project.com`, when it is first opened and then
 about every three days, so that the text stays current as our source, Quran Foundation, requires.
+
+We get the Qurʾān's text and its English translation through the Quran Foundation APIs. Quran Foundation is also behind
+Quran.com and QuranReflect. Wird is not an official Quran Foundation app. We fetch the text ourselves: your iPhone does
+not contact Quran Foundation, and nothing about you is sent to it or collected from it. Wird does not use a Quran
+Foundation account, so there is no access to one that you would need to revoke.
 
 So that only genuine copies of Wird can download it, the app uses Apple's **App Attest**. Once per installation your
 iPhone creates a key, and Apple confirms to us that the key belongs to a genuine copy of Wird on a real Apple
@@ -78,13 +88,29 @@ The website uses no analytics and no advertising cookies.
 
 ## Who else handles data
 
-We do not sell, rent or share your data, and we use no advertising or analytics services. Two providers process
-data for us, only to run Wird:
+We do not sell, rent, mine or share your data. We do not use it to build advertising profiles or to train AI models,
+and we use no advertising or analytics services. Two providers process data for us, only to run Wird:
 
-- **Apple**, for App Attest, TestFlight and App Store distribution;
-- **Cloudflare**, which hosts the website and the download server (Workers, D1, R2, Email Routing and Turnstile).
+- **Apple**, for App Attest, TestFlight, App Store distribution and iCloud Mail, where contact messages reach us
+  ([Apple's Privacy Policy](https://www.apple.com/legal/privacy/));
+- **Cloudflare**, which hosts the website and the download server (Workers, D1, R2, Email Routing and Turnstile)
+  ([Cloudflare's Privacy Policy](https://www.cloudflare.com/privacypolicy/)).
 
-They act under their own privacy commitments, which protect data at least as well as this policy does.
+They act under their own privacy commitments, which protect data at least as well as this policy does. Cloudflare is
+also bound by a contract with us to protect it, its [Data Processing Addendum](https://www.cloudflare.com/cloudflare-customer-dpa/).
+
+**Other countries.** Both providers work worldwide, so data may be processed outside your country, including in the
+United States. For data from Europe, Cloudflare's contract includes the EU's Standard Contractual Clauses, and
+Cloudflare is certified under the EU-U.S. Data Privacy Framework. Apple describes its safeguards in its Privacy Policy.
+We are responsible for following the data protection laws that apply where Wird is offered.
+
+## How we protect data
+
+- What the app and the website send to us travels over an encrypted connection (TLS).
+- The database with the App Attest keys and the contributor accounts is encrypted where it is stored.
+- Only the people who run Wird have access to it.
+- We replace our secret keys at least once a year.
+- If we learn of a security incident that affects data, we start responding in less than 24 hours.
 
 ## How long we keep data, and your choices
 
@@ -92,6 +118,8 @@ They act under their own privacy commitments, which protect data at least as wel
 - App Attest keys: deleted after 12 months without use.
 - Contact messages: until the conversation is finished.
 - Contributor accounts: until the contributor or we close the account.
+
+If you ask us to delete your data, we delete it within 30 days, and from any backups within 90 days.
 
 Depending on where you live (for example under the GDPR in the EU and UK, or in California), you have the right to
 ask what data we hold about you, to have it corrected or deleted, to object to its use, and to complain to your
@@ -106,7 +134,8 @@ GDPR). Storing your data on your own iPhone is strictly necessary for the app to
 
 ## Children
 
-Wird is suitable for all ages and collects no personal data from anyone, children included.
+Wird is suitable for all ages. The app has no sign-up and collects no personal data, from children or from anyone else.
+If a child has written to us through the contact form, a parent can ask us to delete the message.
 
 ## Changes
 
