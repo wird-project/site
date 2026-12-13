@@ -51,9 +51,13 @@ const s = website[lang].openSourcePage;
 			</section>
 
 			<section class="repo">
-				<p class="name app">{s.appName} <span class="tag later">{s.later}</span></p>
+				<p class="name">wird-project/ios</p>
 				<h2>{s.app}</h2>
 				<p class="text">{s.appText}</p>
+				<div class="licence">
+					<p><span class="tag">MIT</span> {s.appMit}</p>
+				</div>
+				<a class="link" href={`${github}/ios`}>github.com/wird-project/ios<ChevronRight class="rtl:-scale-x-100" aria-hidden="true" /></a>
 			</section>
 		</div>
 
@@ -104,13 +108,6 @@ const s = website[lang].openSourcePage;
 		line-height: 20px;
 		color: var(--w-secondary);
 	}
-	.app {
-		display: flex;
-		align-items: center;
-		gap: 12px;
-		font-family: inherit;
-		font-weight: 600;
-	}
 	.repo h2 {
 		margin-top: 16px;
 		font-size: 40px;
@@ -146,9 +143,6 @@ const s = website[lang].openSourcePage;
 		font-size: 13px;
 		font-weight: 600;
 		color: var(--w-text);
-	}
-	.later {
-		font-family: inherit;
 	}
 	.repo .link {
 		margin-top: auto;
