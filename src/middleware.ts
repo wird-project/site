@@ -20,7 +20,7 @@ const secure = defineMiddleware(async (_, next) => {
 });
 
 const route = defineMiddleware(async (ctx, next) => {
-  const shortcut = ctx.url.pathname.match(/^\/(privacy|contact|imprint|open-source)\/?$/);
+  const shortcut = ctx.url.pathname.match(/^\/(privacy|terms|contact|imprint|open-source)\/?$/);
   if (shortcut) return ctx.redirect(`/${ctx.preferredLocale ?? 'en'}/${shortcut[1]}`, 302);
   if (env.CONTRIBUTE !== 'on') {
     const { action } = getActionContext(ctx);
