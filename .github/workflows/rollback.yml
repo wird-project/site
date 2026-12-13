@@ -1,0 +1,45 @@
+name: rollback
+
+# Run by hand: Actions → rollback → Run workflow. It restores the code, never the database.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: What to roll back
+        type: choice
+        options: [website, quran]
+        default: website
+      version:
+        description: Version ID (leave blank for the previous one)
+        type: string
+
+permissions:
+  contents: read
+
+# Shared with deploy, so the two never run at once.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - run: bun ci
+      - name: Roll back
+        run: |
+          [[ "$VERSION" =~ ^([0-9a-f-]{36})?$ ]] || { echo "Not a version ID: $VERSION"; exit 1; }
+          config=wrangler.jsonc
+          if [ "$TARGET" = quran ]; then config=quran/wrangler.jsonc; fi
+          bunx wrangler rollback ${VERSION:+"$VERSION"} -c "$config" --yes --message "Rolled back from GitHub"
+          scripts/check-live.sh "$TARGET"
+        env:
+          TARGET: ${{ inputs.target }}
+          VERSION: ${{ inputs.version }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

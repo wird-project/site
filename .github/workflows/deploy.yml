@@ -1,0 +1,65 @@
+name: deploy
+
+# Run by hand: Actions → deploy → Run workflow. It deploys main as it stands.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: What to deploy
+        type: choice
+        options: [website, quran, both]
+        default: website
+
+permissions:
+  contents: read
+
+# Shared with rollback, so the two never run at once.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash # unlike the default, stops when any part of a pipe fails
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - run: bun ci
+      - name: Check the types, with the example secrets
+        run: |
+          cp .dev.vars.example .dev.vars
+          cp quran/.dev.vars.example quran/.dev.vars
+          bun run check
+          rm .dev.vars quran/.dev.vars
+      - run: bun test
+      - run: bun run build
+      - name: Stop if a database migration is waiting
+        run: scripts/check-migrations.sh
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Deploy the Qurʾān Worker
+        if: inputs.target != 'website'
+        run: |
+          bunx wrangler deploy -c quran/wrangler.jsonc --message "$(git log -1 --format='%h %s')" | tee deploy.log
+          echo "Qurʾān Worker: $(grep 'Version ID' deploy.log)" >> "$GITHUB_STEP_SUMMARY"
+          scripts/check-live.sh quran
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Deploy the website
+        if: inputs.target != 'quran'
+        run: |
+          bunx wrangler deploy --message "$(git log -1 --format='%h %s')" | tee deploy.log
+          echo "Website: $(grep 'Version ID' deploy.log)" >> "$GITHUB_STEP_SUMMARY"
+          scripts/check-live.sh website
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

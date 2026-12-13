@@ -1,30 +1,50 @@
 ---
 name: deploy
-description: Deploy the website to production (wird-project.com) from the Mac with wrangler. Use when the owner asks to deploy, ship or publish the site, or to roll a deploy back.
+description: Deploy to production through the GitHub workflow (wird-project.com, and the Qurʾān Worker on api.wird-project.com). Use when the owner asks to deploy, ship or publish, or to roll a deploy back.
 ---
 
-# Deploy the site
+# Deploy
 
-Deploys run from the Mac and go live at once. Deploy only when the owner asks. Pushing to GitHub is separate: push only if they ask for that too.
+Production is deployed by the `deploy` workflow on GitHub, run by hand, from `main` only. Deploy only when the owner asks. "Deploy" includes pushing `main`.
 
-1. Commit first. `git status --short` must be empty, so the live site always matches a commit.
-2. `bun run check`, then `bun run build`. Stop if either fails.
-3. `bunx wrangler d1 migrations list site --remote`. If any are waiting, stop and ask the owner before applying them: they change the production database.
-4. Deploy, tagged with the commit:
+1. Commit first. `git status --short` must be empty. Show the owner what will go out: `git log --oneline origin/main..HEAD`.
+2. `git push origin main`.
+3. Start it, for the website unless the owner names the Qurʾān Worker. `target` is `website`, `quran` or `both`:
 
    ```sh
-   bunx wrangler deploy --message "$(git log -1 --format='%h %s')"
+   gh workflow run deploy --ref main -f target=website
    ```
 
-   The output lists `env.DB (local)`. That is only `preview_database_id` being printed: `bunx wrangler versions view <version-id>` shows the real binding.
+4. Find the run (`gh run list --workflow deploy --limit 1`; it takes a few seconds to appear), and check its commit is yours. Then `gh run watch <id> --exit-status`, in the background.
+5. The workflow checks types, tests, builds, and checks that production answers. Check for yourself that the change shows on the live site.
+6. Tell the owner the version ID (it is in the run's summary), or which step failed: `gh run view <id> --log-failed`.
 
-5. Check the live site: `/en/` and `/ar/` on https://wird-project.com answer 200 and show the change.
-6. Tell the owner the version ID, and whether the commits are pushed.
+## A migration is waiting
+
+The workflow stops before deploying. Migrations change the production database, so show the owner the SQL and ask. After they agree: `bunx wrangler d1 migrations apply site --remote`, then run the workflow again.
 
 ## Rolling back
 
-`bunx wrangler deployments list` shows the earlier versions. After the owner agrees, `bunx wrangler rollback <version-id>`. It restores the code, not the database.
+Ask the owner first. It restores the code, not the database. `target` is `website` or `quran`; without `version` it goes back one:
 
-## Not covered
+```sh
+gh workflow run rollback --ref main -f target=website -f version=<version-id>
+```
 
-The Quran Worker (`quran/`) deploys apart from the website, with its own `quran/wrangler.jsonc`.
+`bunx wrangler deployments list` shows the website's versions; add `-c quran/wrangler.jsonc` for the Qurʾān Worker.
+
+## The token
+
+The workflows use `CLOUDFLARE_API_TOKEN`, in the repo's `production` environment. It expires after a year: if a run fails with an authentication error, the owner makes a new one in Cloudflare and runs `gh secret set CLOUDFLARE_API_TOKEN --env production`. Never ask for it in the chat.
+
+## Emergencies only: from the Mac
+
+When GitHub Actions is down, and the owner agrees. Commit first, then:
+
+```sh
+bun run check && bun test && bun run build && scripts/check-migrations.sh
+bunx wrangler deploy --message "$(git log -1 --format='%h %s')"     # the Qurʾān Worker: add -c quran/wrangler.jsonc
+scripts/check-live.sh website                                       # or quran
+```
+
+The output lists `env.DB (local)`. That is only `preview_database_id` being printed: `bunx wrangler versions view <version-id>` shows the real binding. Push as soon as GitHub is back.

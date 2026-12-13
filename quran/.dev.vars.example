@@ -1,0 +1,3 @@
+# Copy to quran/.dev.vars, and fill in. DEV_TOKEN skips App Attest, locally only.
+CHALLENGE_KEY=
+DEV_TOKEN=

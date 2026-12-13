@@ -36,7 +36,8 @@ bun run dev                       # the site, on http://localhost:4330
 bun run quran                     # the Qurʾān Worker, on http://localhost:4331
 ```
 
-Secrets go in `.dev.vars` and `quran/.dev.vars`, which are not committed. The site needs `BETTER_AUTH_SECRET`,
+Secrets go in `.dev.vars` and `quran/.dev.vars`, which are not committed: copy the `.dev.vars.example` next to each. The
+site needs `BETTER_AUTH_SECRET`,
 `BETTER_AUTH_URL` (`http://localhost:4330`), `OWNER_EMAIL`, and Turnstile keys (Cloudflare's
 [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) work). Set `CONTRIBUTE=on` to open
 the contributor platform, which also needs a GitHub App (`GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY`,
@@ -44,6 +45,11 @@ the contributor platform, which also needs a GitHub App (`GITHUB_APP_ID`, `GITHU
 
 `bun run login [email]` signs you in locally without sending an email. `bun run check` type-checks, `bun test` runs
 the tests, and `bun run build` builds.
+
+## Deploying
+
+By hand, from `main`: Actions → deploy → Run workflow, for the website, the Qurʾān Worker or both. It stops if a database
+migration is waiting. Actions → rollback returns to an earlier version.
 
 ## License
 
