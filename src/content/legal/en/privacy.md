@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 Wird is an iPhone app for adhkār and for reading the Qurʾān, and wird-project.com is its
@@ -25,15 +25,20 @@ We never receive any of it. It is included in your iPhone's own backup to iCloud
 turned that on, under Apple's terms. Deleting Wird deletes all of it from your iPhone.
 
 **Location.** If you allow it, Wird reads your approximate location, only while you use the app, to work out prayer
-times on your iPhone. The calculation happens on the device and your location is never sent anywhere. Wird keeps
-the last location it read so that prayer times work offline. You can turn location off at any time in iPhone
-Settings › Privacy & Security › Location Services › Wird.
+times and to find the Qibla. Both are worked out on your iPhone, and your location is never sent anywhere. Wird keeps
+the last approximate location it read so that prayer times work offline. You can turn location off at any time in
+iPhone Settings › Privacy & Security › Location Services › Wird.
+
+**The Qibla.** To show the Qibla, Wird also reads from the compass which way your iPhone points, only while the Qibla
+or its button is on the screen. Close to the Kaaba, an approximate location is not enough to tell the direction, so
+there Wird asks for your exact location. It uses it only to find the Qibla while that is on the screen, and never keeps
+it. The permission ends by itself after you leave the app. All of this stays on your iPhone.
 
 **Photos and camera.** Wird sees only the one picture you pick or take, and keeps a copy of it on your iPhone. It has
 no access to the rest of your library. You can change this in iPhone Settings › Privacy & Security.
 
-**Notifications.** Reminders are scheduled by your iPhone itself. They do not come from a server, and we do not
-know when or whether you receive them. You can turn them off in the app or in iPhone Settings › Notifications.
+**Notifications and alarms.** Reminders and prayer alarms are scheduled by your iPhone itself. They do not come from a
+server, and we do not know when or whether you receive them. You can turn them off in the app or in iPhone Settings.
 
 **Sharing.** When you tap Share, the text goes only where you send it, through Apple's share sheet.
 
@@ -127,7 +132,7 @@ data protection authority. Write to us at [privacy@wird-project.com](mailto:priv
 nothing that identifies you, there is usually nothing to look up; you can always withdraw consent by turning a
 permission off in iPhone Settings or by deleting the app.
 
-The legal bases are your consent for location, photos and notifications (Art. 6(1)(a) GDPR), which you can withdraw
+The legal bases are your consent for location, photos, notifications and alarms (Art. 6(1)(a) GDPR), which you can withdraw
 at any time; our legitimate interest in delivering the Qurʾān only to genuine copies of the app, in keeping spam off
 the contact form and in answering you (Art. 6(1)(f) GDPR); and, for contributors, the contributor terms (Art. 6(1)(b)
 GDPR). Storing your data on your own iPhone is strictly necessary for the app to work (§ 25(2) TDDDG).
