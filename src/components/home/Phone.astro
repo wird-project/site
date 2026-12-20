@@ -1,6 +1,9 @@
 ---
 import type { ComponentProps } from 'astro/types';
+import { Image } from 'astro:assets';
 import Shot from './Shot.astro';
+// Apple's own bezel (developer.apple.com/design/resources), shown as is: its rules forbid changing it.
+import bezel from '../../assets/home/ui/iphone-18-pro-max-silver.png';
 
 // width is the largest the phone is drawn; CSS may set a smaller --w.
 // Without a src, its screen is what stands in the slot.
@@ -14,31 +17,25 @@ const { class: className, ...shot } = Astro.props;
 		{shot.src && <Shot {...shot} />}
 		<slot />
 	</div>
+	<Image class="bezel" src={bezel} width={shot.width} densities={[1, 2, 3]} alt="" />
 </div>
 
 <style>
+	/* In pixels of the bezel (1470 × 3000): its screen is 1320 × 2868, 75 in from the sides and 66 from top and bottom. */
 	.phone {
 		--width: var(--w, var(--max));
 		position: relative;
 		flex: none;
 		width: var(--width);
-		aspect-ratio: 402 / 874;
-		padding: calc(var(--width) * 0.028);
-		border: 1px solid var(--w-edge);
-		border-radius: calc(var(--width) * 0.17);
-		background: #1b1b1d;
-		box-shadow:
-			0 0 0 1px #3a3a3c inset,
-			0 30px 60px rgb(0 0 0 / 0.2),
-			0 8px 18px rgb(0 0 0 / 0.12);
+		aspect-ratio: 1470 / 3000;
 	}
 	.screen {
 		container-type: inline-size;
-		position: relative;
-		width: 100%;
-		height: 100%;
+		position: absolute;
+		inset: 2.2% 5.102%;
 		overflow: hidden;
-		border-radius: calc(var(--width) * 0.142);
+		/* A little inside the bezel's own curve, so its glass hides the corners. */
+		border-radius: calc(var(--width) * 180 / 1470);
 	}
 	.screen :global(> picture > img) {
 		width: 100%;
@@ -46,16 +43,11 @@ const { class: className, ...shot } = Astro.props;
 		object-fit: cover;
 		object-position: top;
 	}
-	/* The simulator's screenshots leave out the Dynamic Island. */
-	.screen::after {
-		content: '';
+	.bezel {
 		position: absolute;
-		inset-inline: 0;
-		top: calc(var(--width) * 0.033);
-		width: 30.8%;
-		aspect-ratio: 124 / 37;
-		margin-inline: auto;
-		border-radius: 999px;
-		background: #000000;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
 	}
 </style>

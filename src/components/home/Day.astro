@@ -181,9 +181,6 @@ const shots = { en: { page: pageEn, fast: fastEn, night: nightEn }, ar: { page: 
 		& .come :global(.phone) {
 			opacity: 1;
 		}
-		& .scene:not(:first-child) :global(.phone) {
-			box-shadow: none;
-		}
 	}
 	.scene {
 		position: relative;
@@ -224,7 +221,7 @@ const shots = { en: { page: pageEn, fast: fastEn, night: nightEn }, ar: { page: 
 		background: #0b1530;
 	}
 	.inner {
-		--w: min(340px, calc((100svh - 120px) * 402 / 874));
+		--w: min(340px, calc((100svh - 120px) * 1470 / 3000));
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -239,7 +236,7 @@ const shots = { en: { page: pageEn, fast: fastEn, night: nightEn }, ar: { page: 
 	.words {
 		align-self: flex-start;
 		max-width: 440px;
-		margin-top: calc(50svh - var(--w) * 437 / 402 + 24px);
+		margin-top: calc(50svh - var(--w) * 1500 / 1470 + 24px);
 	}
 	.hour {
 		font-size: 120px;
