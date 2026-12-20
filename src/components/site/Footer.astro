@@ -30,7 +30,10 @@ const links = [
 				<a href={getRelativeLocaleUrl(other, path)} hreflang={other} lang={other}>{langNames[other]}</a>
 			</nav>
 		</div>
-		<p class="bottom">{s.copyright}</p>
+		<div class="bottom">
+			<p>{s.copyright}</p>
+			<p>{s.trademarks}</p>
+		</div>
 	</div>
 </footer>
 
@@ -86,6 +89,9 @@ const links = [
 		border-top: 1px solid rgb(255 255 255 / 0.14);
 		font-size: 13px;
 		color: #a1a1a6;
+	}
+	.bottom p + p {
+		margin-top: 6px;
 	}
 	.watermark {
 		position: absolute;
