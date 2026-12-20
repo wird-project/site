@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { locales, website, type Lang } from '@/i18n';
-import town from '@/assets/home/day/home-town.jpg';
+import wall from '@/assets/home/day/home-dunes.jpg';
 import kaaba from '@/assets/home/day/kaaba-asr.jpg';
 import tileDhuhr from '@/assets/home/day/tile-dhuhr.jpg';
 import tileReading from '@/assets/home/day/tile-reading.jpg';
@@ -15,7 +15,7 @@ const [before, after] = s.left.split('{n}');
 ---
 
 <div class="home" role="img" aria-label={s.alt}>
-	<Image src={town} alt="" width={470} format="avif" quality={94} class="wall" />
+	<Image src={wall} alt="" width={360} densities={[1, 2, 3]} format="avif" quality={70} class="wall" />
 	<Status time={s.clock} />
 	<div class="grid">
 		<div class="widget prayers">
