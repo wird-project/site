@@ -1,0 +1,163 @@
+---
+import { Image } from 'astro:assets';
+import { locales, website, type Lang } from '@/i18n';
+import town from '@/assets/home/day/home-town.jpg';
+import kaaba from '@/assets/home/day/kaaba-asr.jpg';
+import tileDhuhr from '@/assets/home/day/tile-dhuhr.jpg';
+import tileReading from '@/assets/home/day/tile-reading.jpg';
+import icon from '@/assets/home/ui/app-icon-dark.png';
+import Status from './Status.astro';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const s = website[lang].day.widgets;
+const [before, after] = s.left.split('{n}');
+---
+
+<div class="home" role="img" aria-label={s.alt}>
+	<Image src={town} alt="" width={470} format="avif" quality={94} class="wall" />
+	<Status time={s.clock} />
+	<div class="grid">
+		<div class="widget prayers">
+			<Image src={kaaba} alt="" width={350} densities={[1, 2, 3]} format="avif" quality={94} />
+			<p class="left">{before}<span data-left="9770" data-locale={locales[lang]}>{s.first}</span>{after}</p>
+			<ol>{s.prayers.map(([time, name]) => <li><strong>{time}</strong>{name}</li>)}</ol>
+		</div>
+		<div class="widget">
+			<Image src={tileDhuhr} alt="" width={237} format="webp" />
+			<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.9 4.9 6 6M18 18l1.1 1.1M4.9 19.1 6 18M18 6l1.1-1.1" /></svg>
+			<p>{s.until}<strong>{s.now}</strong></p>
+		</div>
+		<div class="widget">
+			<Image src={tileReading} alt="" width={170} format="webp" />
+			<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.3 6.2C9.5 4.7 6.5 4 2.8 4c-.5 0-.8.4-.8.8v12.7c0 .5.4.8.8.8 3.5 0 6.5.7 8.5 2.2ZM12.7 6.2C14.5 4.7 17.5 4 21.2 4c.5 0 .8.4.8.8v12.7c0 .5-.4.8-.8.8-3.5 0-6.5.7-8.5 2.2Z" /></svg>
+			<p>{s.khatm}<strong>{s.share}</strong></p>
+		</div>
+	</div>
+	<div class="apps"><Image src={icon} alt="" width={64} densities={[1, 2, 3]} format="webp" /><i></i><i></i><i></i></div>
+	<div class="dock"><i></i><i></i><i></i><i></i></div>
+</div>
+
+<style>
+	/* A Home Screen with Wird's three widgets, in points of an iPhone's 402-wide screen. */
+	.home {
+		position: absolute;
+		inset: 0;
+		isolation: isolate;
+		color: #ffffff;
+	}
+	.home :global(.wall) {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.grid {
+		position: absolute;
+		inset: calc(88 * var(--pt)) calc(26 * var(--pt)) auto;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: calc(22 * var(--pt)) calc(20 * var(--pt));
+	}
+	.widget {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		height: calc(165 * var(--pt));
+		padding: calc(14 * var(--pt));
+		overflow: hidden;
+		border-radius: calc(28 * var(--pt));
+		font-size: calc(13 * var(--pt));
+		line-height: calc(18 * var(--pt));
+		font-weight: 600;
+
+		& > :global(img) {
+			position: absolute;
+			inset: 0;
+			z-index: -2;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+		& svg {
+			width: calc(26 * var(--pt));
+		}
+		& p strong {
+			display: block;
+			font-size: calc(20 * var(--pt));
+			line-height: calc(24 * var(--pt));
+			font-weight: 700;
+			text-wrap: balance;
+		}
+	}
+	/* The prayer card's layout on Today: its blur and shade under the five. */
+	.prayers {
+		grid-column: 1 / -1;
+		align-items: start;
+		padding: calc(14 * var(--pt)) calc(12 * var(--pt)) calc(13 * var(--pt));
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset: auto 0 0;
+			z-index: -1;
+			height: 50%;
+			border-radius: 0 0 calc(28 * var(--pt)) calc(28 * var(--pt));
+			background: linear-gradient(transparent, rgb(0 0 0 / 0.14) 8%, rgb(0 0 0 / 0.36) 22%, rgb(0 0 0 / 0.5) 35%, rgb(0 0 0 / 0.56) 51%, rgb(0 0 0 / 0.6) 88%);
+			backdrop-filter: blur(calc(6 * var(--pt)));
+			mask-image: linear-gradient(transparent, #000000 30%);
+		}
+		& .left {
+			padding-inline: calc(10 * var(--pt));
+			border-radius: 999px;
+			background: rgb(8 24 52 / 0.6);
+			font-size: calc(15 * var(--pt));
+			line-height: calc(26 * var(--pt));
+			font-weight: 500;
+			font-variant-numeric: tabular-nums;
+		}
+		& ol {
+			display: grid;
+			grid-template-columns: repeat(5, 1fr);
+			align-self: stretch;
+			font-size: calc(15 * var(--pt));
+			line-height: calc(20 * var(--pt));
+			font-weight: 400;
+			text-align: center;
+			white-space: nowrap;
+		}
+		& li strong {
+			display: block;
+			font-size: calc(21 * var(--pt));
+			line-height: calc(26 * var(--pt));
+			font-weight: 600;
+		}
+	}
+	.apps,
+	.dock {
+		position: absolute;
+		inset: calc(474 * var(--pt)) calc(28 * var(--pt)) auto;
+		display: flex;
+		justify-content: space-between;
+
+		& > :global(*) {
+			width: calc(64 * var(--pt));
+			height: calc(64 * var(--pt));
+			border-radius: calc(16 * var(--pt));
+		}
+		& i {
+			background: rgb(255 255 255 / 0.34);
+			backdrop-filter: blur(calc(10 * var(--pt)));
+		}
+	}
+	.dock {
+		inset: auto calc(14 * var(--pt)) calc(14 * var(--pt));
+		padding: calc(15 * var(--pt)) calc(16 * var(--pt));
+		border-radius: calc(38 * var(--pt));
+		background: rgb(255 255 255 / 0.24);
+	}
+</style>

@@ -1,13 +1,11 @@
-// The day's nine Programs as they come round in the hero: the prayer each one's window opens with, and its Practices.
+// Seven of the day's Programs as they come round in the hero: the prayer each one's window opens with, and its Practices.
 export const day = [
   { at: 0, n: 4 },
   { at: 0, n: 15 },
-  { at: 0, n: 24 },
+  { at: 0, n: 25 },
   { at: 1, n: 13 },
-  { at: 2, n: 13 },
-  { at: 2, n: 20 },
+  { at: 2, n: 22 },
   { at: 3, n: 14 },
-  { at: 4, n: 13 },
   { at: 4, n: 18 },
 ];
 
@@ -18,7 +16,7 @@ export type State = { chip: 'said' | 'starts' | 'until'; read: number; practice:
 
 const programOf = (card: number) => day[((card % day.length) + day.length) % day.length];
 
-// Cards count on for ever, nine to a day. pos is the card in the Now place, with how far it has left it.
+// Cards count on for ever, seven to a day. pos is the card in the Now place, with how far it has left it.
 export function state(card: number, pos: number): State {
   const now = Math.round(pos);
   const { at, n } = programOf(card);

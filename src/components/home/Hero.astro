@@ -13,10 +13,8 @@ import orchard from '@/assets/home/window/orchard-in-dew.jpg';
 import greenDome from '@/assets/home/window/w-green-dome.jpg';
 import sunrise from '@/assets/home/window/terraced-sunrise.jpg';
 import midday from '@/assets/home/window/dome-midday.jpg';
-import afternoon from '@/assets/home/window/dome-afternoon.jpg';
 import lamps from '@/assets/home/window/lamps-in-the-courtyard.jpg';
 import sunset from '@/assets/home/window/dome-sunset.jpg';
-import nightfall from '@/assets/home/window/dome-nightfall.jpg';
 import moon from '@/assets/home/window/moon-on-still-water.jpg';
 
 type Props = { lang: Lang };
@@ -24,10 +22,10 @@ const { lang } = Astro.props;
 const s = website[lang].hero;
 // Where the Now cards stand on each screenshot, in points of the app's 402-wide screen.
 const { today, todayDark, shelf, cardTop } = {
-	en: { today: todayEn, todayDark: todayEnDark, shelf: 296, cardTop: 302 },
-	ar: { today: todayAr, todayDark: todayArDark, shelf: 305, cardTop: 311 },
+	en: { today: todayEn, todayDark: todayEnDark, shelf: 382, cardTop: 388 },
+	ar: { today: todayAr, todayDark: todayArDark, shelf: 388, cardTop: 394 },
 }[lang];
-const pictures = [orchard, greenDome, sunrise, midday, afternoon, lamps, sunset, nightfall, moon];
+const pictures = [orchard, greenDome, sunrise, midday, lamps, sunset, moon];
 ---
 
 <section>
@@ -50,10 +48,6 @@ const pictures = [orchard, greenDome, sunrise, midday, afternoon, lamps, sunset,
 		<button type="button" id="now-pause" hidden aria-label={s.pause} data-pause={s.pause} data-play={s.play}>
 			<Pause class="pause" size={16} fill="currentColor" aria-hidden="true" /><Play class="play" size={16} fill="currentColor" aria-hidden="true" />
 		</button>
-		<div class="cap">
-			<h2>{s.capTitle}</h2>
-			<p class="lede">{s.capLede}</p>
-		</div>
 	</div>
 
 	<template id="now-cards">
@@ -375,19 +369,6 @@ const pictures = [orchard, greenDome, sunrise, midday, afternoon, lamps, sunset,
 	button:not(.paused) :global(.play) {
 		display: none;
 	}
-	.cap {
-		margin-top: 72px;
-		padding-inline: 24px;
-		text-align: center;
-	}
-	.cap h2 {
-		font-size: 60px;
-		line-height: 1.05;
-	}
-	.cap .lede {
-		max-width: 620px;
-		margin: 24px auto 0;
-	}
 
 	@media (max-width: 767px) {
 		section {
@@ -407,13 +388,6 @@ const pictures = [orchard, greenDome, sunrise, midday, afternoon, lamps, sunset,
 		.outside,
 		.edge {
 			display: none;
-		}
-		.cap {
-			margin-top: 48px;
-			padding-inline: 20px;
-		}
-		.cap h2 {
-			font-size: 40px;
 		}
 	}
 </style>

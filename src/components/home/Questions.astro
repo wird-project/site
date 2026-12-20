@@ -1,0 +1,55 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { ChevronRight } from '@lucide/astro';
+import { website, type Lang } from '@/i18n';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const s = website[lang];
+const links: Record<string, string> = { 'open-source': s.openSource, privacy: s.privacy };
+---
+
+<section class="frame section">
+	<div class="head"><h2>{s.questions.title}</h2></div>
+	<div class="list">
+		{
+			s.questions.list.map(({ q, a, path }) => (
+				<article>
+					<h3>{q}</h3>
+					<p>{a}</p>
+					{path && <a class="link" href={getRelativeLocaleUrl(lang, path)}>{links[path]}<ChevronRight class="rtl:-scale-x-100" aria-hidden="true" /></a>}
+				</article>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0 20px;
+	}
+	article {
+		padding-block: 28px 36px;
+		border-top: 1px solid var(--w-hairline);
+	}
+	h3 {
+		font-size: 21px;
+		line-height: 28px;
+		letter-spacing: -0.015em !important;
+	}
+	p {
+		max-width: 500px;
+		margin-top: 8px;
+		color: var(--w-secondary);
+	}
+	@media (max-width: 767px) {
+		.list {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		article {
+			padding-block: 24px 28px;
+		}
+	}
+</style>

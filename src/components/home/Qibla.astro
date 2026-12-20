@@ -1,0 +1,215 @@
+---
+import { locales, website, type Lang } from '@/i18n';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const s = website[lang].place;
+
+// The app's dial (QiblaDial.swift), in its own points: 332 across, the needle standing 34 above it.
+const ticks = (step: number) => Array.from({ length: 360 / step }, (_, i) => i * step);
+const letters = s.letters.map((letter, i) => ({ letter, at: i * 90 }));
+---
+
+<section class="frame section">
+	<div class="head">
+		<h2>{s.title}</h2>
+		<p>{s.text}</p>
+	</div>
+	<div id="qibla" role="img" aria-label={s.alt} data-right={s.right} data-left={s.left} data-facing={s.facing} data-locale={locales[lang]}>
+		<svg viewBox="-179 -200 358 371" aria-hidden="true">
+			<circle class="band" r="128.5" pathLength="360" transform="rotate(-90)"></circle>
+			<g class="ticks">
+				{ticks(2).map((a) => <path d="M0-143V-166" transform={`rotate(${a})`} />)}
+				{ticks(30).map((a) => <path class="heavy" d="M0-143V-166" transform={`rotate(${a})`} />)}
+			</g>
+			{letters.map(({ letter, at }) => <text data-at={at} text-anchor="middle" dominant-baseline="central">{letter}</text>)}
+			<path class="cross" d="M-78 0H-36M36 0H78M0-78V-36M0 36V78"></path>
+			<path class="needle" d="M0-200V-166"></path>
+			<path class="needle in" d="M0-166V-143"></path>
+			<g class="kaaba">
+				<path class="ground" d="M0-20 17.5-10V10L0 20-17.5 10V-10Z"></path>
+				<path class="cube" d="M0-16.5 14.5-8.2V8.2L0 16.5-14.5 8.2V-8.2Z"></path>
+				<path class="edges" d="M0 16V0M0 0 14-8M0 0-14-8"></path>
+			</g>
+			<g class="arrow">
+				<path d="M12.6-18A22 22 0 1 1-8.2-20.4"></path>
+				<path class="point" d="M1.5-22.2-7.7-13.6-10.3-26.4Z"></path>
+			</g>
+		</svg>
+		<p class="way" aria-hidden="true">{s.facing}</p>
+		<p class="far" aria-hidden="true">{s.far}</p>
+	</div>
+</section>
+
+<script>
+	// From London the Kaaba is 119° from north. The phone starts short of it, and is turned until it faces it.
+	const KAABA = 119, START = 40, WAIT = 1800, TURN = 3600;
+	// Within 4° either side the app already says it faces.
+	const PLAY = 4;
+
+	const dial = document.getElementById('qibla')!;
+	const digits = new Intl.NumberFormat(dial.dataset.locale);
+	const find = (name: string) => dial.querySelector<SVGElement>(name)!;
+	const [band, ticks, kaaba, arrow] = ['.band', '.ticks', '.kaaba', '.arrow'].map(find);
+	const letters = dial.querySelectorAll<SVGElement>('text');
+	const way = dial.querySelector('.way')!;
+	const upright = (angle: number, distance: number) => `rotate(${angle}) translate(0 ${-distance}) rotate(${-angle})`;
+
+	function draw(heading: number) {
+		const turn = KAABA - heading;
+		const faces = Math.abs(turn) <= PLAY;
+		dial.classList.toggle('facing', faces);
+		ticks.setAttribute('transform', `rotate(${-heading})`);
+		for (const letter of letters) letter.setAttribute('transform', upright(Number(letter.dataset.at) - heading, 115));
+		kaaba.setAttribute('transform', upright(turn, 154.5));
+		band.setAttribute('transform', `rotate(${Math.max(turn, 0) - 90})`);
+		band.style.strokeDasharray = faces ? 'none' : `${360 - Math.abs(turn)} 360`;
+		way.textContent = faces ? dial.dataset.facing! : (turn > 0 ? dial.dataset.right! : dial.dataset.left!).replace('{n}', digits.format(Math.round(Math.abs(turn))));
+	}
+
+	// The app's arrow (TurnArrow): its point goes from the top to the Kaaba, rests, and begins again. It never runs back.
+	const point = (since: number, turn: number) => {
+		const time = since % 1800, way = Math.min(1, Math.max(0, (time - 200) / 900));
+		arrow.setAttribute('transform', `rotate(${turn * (1 - (1 - way) ** 3)})`);
+		arrow.style.opacity = turn <= PLAY ? '0' : String(Math.min(1, Math.max(0, Math.min(time, 1750 - time) / 150)));
+	};
+	// A hand turns a phone a little too far, then back.
+	const hand = (t: number) => {
+		const ease = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+		return ease + 0.09 * Math.sin(Math.PI * Math.max(0, (t - 0.6) / 0.4)) * (1 - t * 0.35);
+	};
+
+	if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		draw(KAABA);
+	} else {
+		let frame = 0;
+		draw(START);
+		const play = (shown: boolean) => {
+			cancelAnimationFrame(frame);
+			draw(START);
+			if (!shown) return;
+			let began = 0;
+			const step = (now: number) => {
+				began ||= now;
+				const t = Math.min(1, Math.max(0, (now - began - WAIT) / TURN));
+				const heading = START + (KAABA - START) * hand(t);
+				draw(heading);
+				point(now - began, KAABA - heading);
+				if (t < 1) frame = requestAnimationFrame(step);
+			};
+			frame = requestAnimationFrame(step);
+		};
+		new IntersectionObserver(([entry]) => play(entry.isIntersecting), { threshold: 0.6 }).observe(dial);
+	}
+</script>
+
+<style>
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 40px;
+		align-items: center;
+	}
+	.head {
+		max-width: 460px;
+		margin: 0;
+	}
+	#qibla {
+		--pt: min(1.2px, (100vw - 2 * var(--w-gutter) - 40px) / 716);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		color: var(--w-headline);
+	}
+	#qibla > svg {
+		width: calc(358 * var(--pt));
+		overflow: visible;
+		fill: none;
+		stroke: var(--w-headline);
+	}
+	.band {
+		stroke: light-dark(rgb(120 120 128 / 0.2), rgb(120 120 128 / 0.36));
+		stroke-width: 75;
+		transition: stroke 0.35s;
+	}
+	.ticks path {
+		stroke: var(--w-secondary);
+	}
+	.ticks .heavy {
+		stroke: var(--w-headline);
+		stroke-width: 2.5;
+	}
+	text {
+		fill: var(--w-headline);
+		stroke: none;
+		font-size: 28px;
+	}
+	.cross {
+		stroke: var(--w-hairline);
+	}
+	.needle {
+		stroke-width: 2.5;
+	}
+	.cube {
+		fill: #000000;
+		stroke: #000000;
+		stroke-width: 2;
+		stroke-linejoin: round;
+	}
+	.ground {
+		fill: #ffffff;
+		stroke: #ffffff;
+		stroke-width: 4;
+		stroke-linejoin: round;
+	}
+	.edges {
+		stroke: #ffffff;
+		stroke-width: 2;
+	}
+	.arrow {
+		stroke-width: 3;
+		stroke-linecap: round;
+		transition: opacity 0.2s;
+	}
+	.arrow .point {
+		fill: var(--w-headline);
+		stroke-linejoin: round;
+	}
+	.facing .arrow {
+		opacity: 0;
+	}
+	.facing .band {
+		stroke: var(--w-accent);
+	}
+	.facing .needle {
+		stroke: var(--w-accent);
+	}
+	.facing .ticks path,
+	.facing .in {
+		stroke: var(--w-on-accent);
+	}
+	.facing text {
+		fill: var(--w-on-accent);
+	}
+	.way {
+		margin-top: calc(28 * var(--pt));
+		font-size: calc(32 * var(--pt));
+		line-height: calc(40 * var(--pt));
+		font-variant-numeric: tabular-nums;
+	}
+	.far {
+		margin-top: calc(6 * var(--pt));
+		font-size: calc(17 * var(--pt));
+		line-height: calc(22 * var(--pt));
+		color: var(--w-secondary);
+	}
+	@media (max-width: 767px) {
+		section {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		#qibla {
+			--pt: min(1.2px, (100vw - 2 * var(--w-gutter)) / 358);
+		}
+	}
+</style>
