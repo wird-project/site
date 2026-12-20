@@ -38,8 +38,9 @@ const shots = { en: { page: pageEn, fast: fastEn, night: nightEn }, ar: { page: 
 			{
 				s.scenes.map((scene, i) => (
 					<article class="scene">
-						{/* At the usual quality the dark skies break into blocks, which a phone then enlarges. */}
-						<Image src={lights[i]} alt="" widths={[900, 1360]} sizes="(max-width: 767px) 230vw, 100vw" format="avif" quality={94} class="light" />
+						{/* At the usual quality the dark skies break into blocks, which a phone then enlarges. One size only: with `sizes`,
+						    a Safari just opened by a link takes the width as 0 and shows the wrong part of the picture. */}
+						<Image src={lights[i]} alt="" width={2048} format="avif" quality={80} class="light" />
 						<div class="frame inner">
 							<div class="words">
 								<p class="hour">{scene.at}</p>
