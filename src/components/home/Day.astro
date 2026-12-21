@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { website, type Lang } from '@/i18n';
 import fajr from '@/assets/home/day/fajr.jpg';
 import morning from '@/assets/home/day/morning.jpg';
@@ -23,6 +23,10 @@ const { lang } = Astro.props;
 const s = website[lang].day;
 // Madinah from one place, as its light changes.
 const lights = [fajr, morning, dhuhr, asr, maghrib, isha];
+// An upright screen shows only the middle of a sky: a 3:4 crop holds all of it at the same scale, for under half the bytes.
+const tall = await Promise.all(
+	lights.map((src) => getImage({ src, width: Math.round((src.height * 3) / 4), height: src.height, fit: 'cover', format: 'avif', quality: 80 })),
+);
 const shots = { en: { page: pageEn, fast: fastEn, night: nightEn }, ar: { page: pageAr, fast: fastAr, night: nightAr } }[lang];
 ---
 
@@ -39,8 +43,12 @@ const shots = { en: { page: pageEn, fast: fastEn, night: nightEn }, ar: { page: 
 				s.scenes.map((scene, i) => (
 					<article class="scene">
 						{/* At the usual quality the dark skies break into blocks, which a phone then enlarges. One size only: with `sizes`,
-						    a Safari just opened by a link takes the width as 0 and shows the wrong part of the picture. */}
-						<Image src={lights[i]} alt="" width={2048} format="avif" quality={80} class="light" />
+						    a Safari just opened by a link takes the width as 0 and shows the wrong part of the picture. The crop for
+						    upright screens is picked by the screen's shape instead. */}
+						<picture>
+							<source media="(max-aspect-ratio: 3/4)" srcset={tall[i].src} />
+							<Image src={lights[i]} alt="" width={2048} format="avif" quality={80} class="light" />
+						</picture>
 						<div class="frame inner">
 							<div class="words">
 								<p class="hour">{scene.at}</p>

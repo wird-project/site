@@ -6,7 +6,7 @@ type Props = { src: ImageMetadata; dark?: ImageMetadata; alt: string; width: num
 const { src, dark, alt, width, eager = false } = Astro.props;
 const densities = [1, 2, 3].filter((d) => d === 1 || width * d <= src.width);
 const set = async (image: ImageMetadata) =>
-	(await Promise.all(densities.map(async (d) => `${(await getImage({ src: image, width: width * d, format: 'webp' })).src} ${d}x`))).join(', ');
+	(await Promise.all(densities.map(async (d) => `${(await getImage({ src: image, width: width * d, format: 'avif' })).src} ${d}x`))).join(', ');
 const light = await set(src);
 ---
 
