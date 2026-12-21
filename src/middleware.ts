@@ -12,7 +12,9 @@ const contributorOnly = /^\/(api\/|[^/]+\/contribute(\/|$))/;
 
 // The same headers are in public/_headers, for the static pages.
 const secure = defineMiddleware(async (_, next) => {
-  const res = await next();
+  const original = await next();
+  // A copy: some responses' headers can't be changed, such as those of the dev server's pictures.
+  const res = new Response(original.body, original);
   res.headers.set('X-Content-Type-Options', 'nosniff');
   res.headers.set('X-Frame-Options', 'DENY');
   res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
