@@ -152,7 +152,7 @@ const websiteEn = {
   },
   join: {
     title: 'Join the beta',
-    text: 'Wird is free. You need an iPhone with iOS 27.',
+    text: 'Wird is free. You need an iPhone with iOS 26.1 or later.',
     steps: ['Install TestFlight from the App Store on your iPhone.', 'Open the invitation link on the same iPhone.', 'Tap Install, then open Wird like any app.'],
     button: 'Join on TestFlight',
   },
@@ -325,7 +325,7 @@ const websiteAr: typeof websiteEn = {
   },
   join: {
     title: 'جرّب وِرد قبل إطلاقه',
-    text: 'وِرد مجّاني، وتحتاج إلى جهاز iPhone بنظام iOS 27.',
+    text: 'وِرد مجّاني، وتحتاج إلى جهاز iPhone بنظام iOS 26.1 أو أحدث.',
     steps: ['ثبّت تطبيق TestFlight من App Store على جهاز iPhone.', 'افتح رابط الدعوة على الجهاز نفسه.', 'اضغط «تثبيت»، ثم افتح وِرد كأي تطبيق.'],
     button: 'انضم عبر TestFlight',
   },
