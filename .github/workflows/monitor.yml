@@ -1,0 +1,22 @@
+name: monitor
+
+# Checks once a day that production answers. GitHub emails when a run fails.
+# In a public repo, GitHub pauses schedules after 60 days without activity, and says so by email.
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: scripts/check-live.sh website
+      - run: scripts/check-live.sh quran
+        if: ${{ !cancelled() }} # also when the website fails
