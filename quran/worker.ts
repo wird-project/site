@@ -72,7 +72,11 @@ async function quran(request: Request, env: Env, url: URL, lang: string) {
   const object = await env.QURAN.get('quran/quran-manifest.json');
   const manifest = object ? await object.json<Manifest>() : null;
   const decision = decide(manifest, lang, Number(url.searchParams.get('format')), request.headers.get('if-none-match'));
-  if (decision.status === 404) return fail(404, decision.error);
+  if (decision.status === 404) {
+    // A 404 alone raises no alert, and this one leaves every reader without the Qurʾān.
+    if (decision.error === 'unavailable') console.error('Qurʾān unavailable: the manifest is missing, stale or in another format');
+    return fail(404, decision.error);
+  }
   const { file } = decision;
   if (decision.status === 304) return new Response(null, { status: 304, headers: { ...noStore, etag: `"${file.sha256}"` } });
 

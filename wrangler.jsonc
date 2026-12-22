@@ -3,6 +3,8 @@
   "name": "site",
   "compatibility_date": "2026-11-29",
   "compatibility_flags": ["nodejs_compat"],
+  // Failures only, for the alerts by email: ordinary requests are not logged.
+  "observability": { "redact_query_string": true, "issues": { "enabled": true } },
   "vars": { "CORPUS_REPO": "wird-project/corpus-sandbox", "TURNSTILE_SITE_KEY": "0x4AAAAAAGq2zkwsTWcVLo0m", "CONTRIBUTE": "off" },
   "routes": [{ "pattern": "wird-project.com", "custom_domain": true }],
   "send_email": [{ "name": "CONTACT_EMAIL", "allowed_sender_addresses": ["noreply@wird-project.com"] }],

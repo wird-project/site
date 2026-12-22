@@ -22,7 +22,7 @@ export const auth = betterAuth({
       sendMagicLink: async ({ email, url }) => {
         const known = await db.select({ id: schema.user.id }).from(schema.user).where(eq(schema.user.email, email)).get();
         if (!known) return;
-        console.log(`magic link for ${email}: ${url}`);
+        if (import.meta.env.DEV) console.log(`magic link for ${email}: ${url}`);
       },
     }),
   ],
