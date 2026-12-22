@@ -12,12 +12,20 @@ expect() { # status, URL, curl options
   echo "$url answered $got, not $want"
   exit 1
 }
+contains() { # text, URL
+  for _ in 1 2 3 4 5; do
+    if curl -s --max-time 15 "$2" | grep -F "$1" > /dev/null; then echo "found $1"; return; fi
+    sleep 5
+  done
+  echo "$2 does not contain $1"
+  exit 1
+}
 case ${1:-} in
   website)
     for path in en/ ar/ en/contact/ ar/contact/ sitemap-index.xml favicon.ico; do expect 200 "https://wird-project.com/$path"; done
     # What Google needs to index the site.
-    curl -s --max-time 15 https://wird-project.com/en/ | grep -o 'rel="canonical" href="https://wird-project.com/en/"' || { echo "no canonical on /en/"; exit 1; }
-    curl -s --max-time 15 https://wird-project.com/robots.txt | grep '^Sitemap:' || { echo "no sitemap in robots.txt"; exit 1; }
+    contains 'rel="canonical" href="https://wird-project.com/en/"' https://wird-project.com/en/
+    contains 'Sitemap: https://wird-project.com/sitemap-index.xml' https://wird-project.com/robots.txt
     ;;
   quran)
     expect 200 https://api.wird-project.com/v1/attest/challenge -X POST
