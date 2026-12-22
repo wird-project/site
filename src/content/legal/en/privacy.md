@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 Wird is an iPhone app for adhkār and for reading the Qurʾān, and wird-project.com is its
@@ -69,8 +69,9 @@ whether it comes from a development or a released copy of Wird. This tells us no
 your name, email address, Apple Account or advertising identifier, and we cannot link it to you or to anything you do in the app. A new key is created whenever Wird is installed again.
 We delete a key that has not been used for 12 months.
 
-As with any connection on the internet, your IP address reaches the server that answers. We use it only to deliver
-the response and do not store it.
+As with any connection on the internet, your IP address reaches the server that answers. We use it to deliver
+the response, and to keep the service secure and working. Our host, Cloudflare, keeps technical records of requests,
+including IP addresses, for up to 31 days.
 
 ## TestFlight
 
@@ -121,6 +122,7 @@ We are responsible for following the data protection laws that apply where Wird 
 
 - Data in the app: on your iPhone until you delete it or delete Wird.
 - App Attest keys: deleted after 12 months without use.
+- Technical records of requests to the website and the download server: up to 31 days.
 - Contact messages: until the conversation is finished.
 - Contributor accounts: until the contributor or we close the account.
 
