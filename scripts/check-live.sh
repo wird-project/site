@@ -14,7 +14,10 @@ expect() { # status, URL, curl options
 }
 case ${1:-} in
   website)
-    for path in en/ ar/ en/contact/ ar/contact/; do expect 200 "https://wird-project.com/$path"; done
+    for path in en/ ar/ en/contact/ ar/contact/ sitemap-index.xml favicon.ico; do expect 200 "https://wird-project.com/$path"; done
+    # What Google needs to index the site.
+    curl -s --max-time 15 https://wird-project.com/en/ | grep -o 'rel="canonical" href="https://wird-project.com/en/"' || { echo "no canonical on /en/"; exit 1; }
+    curl -s --max-time 15 https://wird-project.com/robots.txt | grep '^Sitemap:' || { echo "no sitemap in robots.txt"; exit 1; }
     ;;
   quran)
     expect 200 https://api.wird-project.com/v1/attest/challenge -X POST

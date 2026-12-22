@@ -3,14 +3,38 @@ import '@/styles/site.css';
 import Page from './Page.astro';
 import Header from '@/components/site/Header.astro';
 import Footer from '@/components/site/Footer.astro';
-import { website, type Lang } from '@/i18n';
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import { langs, website, type Lang } from '@/i18n';
+import shareEn from '@/assets/share/en.jpg';
+import shareAr from '@/assets/share/ar.jpg';
 
-type Props = { lang: Lang; path: string; title: string; description?: string };
+// Without a path, the page has no address of its own: the 404.
+type Props = { lang: Lang; path?: string; title: string; description?: string };
 const { lang, path, title, description } = Astro.props;
+const share = { en: shareEn, ar: shareAr }[lang];
 ---
 
 <Page title={title} description={description}>
 	<slot name="head" slot="head" />
+	{
+		path !== undefined && (
+			<Fragment slot="head">
+				<link rel="canonical" href={getAbsoluteLocaleUrl(lang, path)} />
+				{langs.map((l) => <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l, path)} />)}
+				{/* The root sends each visitor to their own language. */}
+				<link rel="alternate" hreflang="x-default" href={path ? getAbsoluteLocaleUrl('en', path) : Astro.site} />
+				<meta property="og:type" content="website" />
+				<meta property="og:site_name" content="Wird" />
+				<meta property="og:title" content={title} />
+				{description && <meta property="og:description" content={description} />}
+				<meta property="og:url" content={getAbsoluteLocaleUrl(lang, path)} />
+				<meta property="og:image" content={new URL(share.src, Astro.site)} />
+				<meta property="og:image:width" content={String(share.width)} />
+				<meta property="og:image:height" content={String(share.height)} />
+				<meta name="twitter:card" content="summary_large_image" />
+			</Fragment>
+		)
+	}
 	<script is:inline slot="head">
 		// Before the first paint: the visitor's own choice of theme, or the device's.
 		(() => {
@@ -55,11 +79,11 @@ const { lang, path, title, description } = Astro.props;
 	</script>
 	<div class="site">
 		<a class="skip btn" href="#main">{website[lang].skip}</a>
-		<Header lang={lang} path={path} />
+		<Header lang={lang} path={path ?? ''} />
 		<main id="main" tabindex="-1" class="outline-none">
 			<slot />
 		</main>
-		<Footer lang={lang} path={path} />
+		<Footer lang={lang} path={path ?? ''} />
 	</div>
 </Page>
 

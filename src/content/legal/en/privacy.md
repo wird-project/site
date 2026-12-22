@@ -1,5 +1,6 @@
 ---
 title: Privacy Policy
+description: What the Wird app and this website collect, why, how long it is kept and how to have it removed. No account, no advertising, no tracking.
 updated: 2026-12-22
 ---
 

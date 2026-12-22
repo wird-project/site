@@ -10,6 +10,7 @@ const result = Astro.getActionResult(actions.signIn);
 ---
 
 <Page title={s.signIn}>
+	<meta slot="head" name="robots" content="noindex" />
 	<h1>{s.signIn}</h1>
 	{Astro.url.searchParams.has('expired') && <p role="alert">{s.linkFailed}</p>}
 	{

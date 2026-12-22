@@ -14,7 +14,7 @@ const { Content, headings } = await render(entry);
 const updated = new Intl.DateTimeFormat(locales[lang], { dateStyle: 'long' }).format(entry.data.updated);
 ---
 
-<Site lang={lang} path={legal} title={`${entry.data.title} · Wird`}>
+<Site lang={lang} path={legal} title={`${entry.data.title} · Wird`} description={entry.data.description}>
 	<div class="page frame reading">
 		<header class="page-head">
 			<p class="eyebrow">{s.eyebrow}</p>

@@ -1,5 +1,6 @@
 ---
 title: Imprint
+description: Who publishes Wird and wird-project.com, and how to reach them.
 updated: 2026-12-11
 ---
 

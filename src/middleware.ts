@@ -23,7 +23,9 @@ const secure = defineMiddleware(async (_, next) => {
 
 const route = defineMiddleware(async (ctx, next) => {
   const shortcut = ctx.url.pathname.match(/^\/(privacy|terms|contact|imprint|open-source)\/?$/);
-  if (shortcut) return ctx.redirect(`/${ctx.preferredLocale ?? 'en'}/${shortcut[1]}`, 302);
+  if (shortcut) return ctx.redirect(`/${ctx.preferredLocale ?? 'en'}/${shortcut[1]}/`, 302);
+  // One address per page. The other public pages are static, and Cloudflare adds their slash.
+  if (/^\/[^/]+\/contact$/.test(ctx.url.pathname)) return ctx.redirect(`${ctx.url.pathname}/${ctx.url.search}`, 308);
   if (env.CONTRIBUTE !== 'on') {
     const { action } = getActionContext(ctx);
     if (contributorOnly.test(ctx.url.pathname) || (action && action.name !== 'contact')) {

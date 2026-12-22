@@ -1,5 +1,6 @@
 ---
 title: Terms of Use
+description: The terms for using Wird, a free iPhone app for adhkar and for reading the Qur’an.
 updated: 2026-12-13
 ---
 

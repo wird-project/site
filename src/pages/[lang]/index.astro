@@ -12,10 +12,13 @@ import Join from '@/components/home/Join.astro';
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
 
 const lang = Astro.params.lang as Lang;
+// The name Google shows for the site.
+const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Wird', alternateName: ['وِرد', 'Wird Project'], url: Astro.site };
 ---
 
 <Site lang={lang} path="" title={website[lang].title} description={website[lang].description}>
 	<Font slot="head" cssVariable="--font-amiri" />
+	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(site)} />
 	<Hero lang={lang} />
 	<Meaning lang={lang} />
 	<Day lang={lang} />

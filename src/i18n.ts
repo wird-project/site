@@ -61,7 +61,7 @@ const websiteEn = {
   line: 'Your daily portion of Qur’an and adhkar',
   copyright: '© 2026 Wird',
   trademarks: 'Apple, iPhone, TestFlight and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.',
-  title: 'Wird: your daily portion of Qur’an and adhkar',
+  title: 'Wird: Qur’an, Adhkar and Prayer Times App for iPhone',
   description: 'An iPhone app for your daily Qur’an and adhkar, with prayer times, the adhan and the Qibla. In Arabic and English.',
   joinLong: 'Join the beta on TestFlight',
   hero: {
@@ -156,6 +156,11 @@ const websiteEn = {
     steps: ['Install TestFlight from the App Store on your iPhone.', 'Open the invitation link on the same iPhone.', 'Tap Install, then open Wird like any app.'],
     button: 'Join on TestFlight',
   },
+  missing: {
+    title: 'This page doesn’t exist',
+    text: 'The address may have a mistake, or the page has moved.',
+    home: 'Go to the home page',
+  },
   legal: {
     eyebrow: 'Legal',
     sections: 'Sections',
@@ -235,7 +240,7 @@ const websiteAr: typeof websiteEn = {
   line: 'نصيبك اليومي من القرآن والأذكار',
   copyright: '© ٢٠٢٦ وِرد',
   trademarks: 'Apple وiPhone وTestFlight وApp Store علامات تجارية لشركة Apple Inc.\u200e، مسجّلة في الولايات المتحدة وفي بلدان ومناطق أخرى.',
-  title: 'وِرد: نصيبك اليومي من القرآن والأذكار',
+  title: 'وِرد: تطبيق القرآن والأذكار ومواقيت الصلاة للآيفون',
   description: 'تطبيق لجهاز iPhone لنصيبك اليومي من القرآن والأذكار، وفيه مواقيت الصلاة والأذان والقبلة. بالعربية والإنجليزية.',
   joinLong: 'جرّب الإصدار التجريبي عبر TestFlight',
   hero: {
@@ -328,6 +333,11 @@ const websiteAr: typeof websiteEn = {
     text: 'وِرد مجّاني، وتحتاج إلى جهاز iPhone بنظام iOS 26.1 أو أحدث.',
     steps: ['ثبّت تطبيق TestFlight من App Store على جهاز iPhone.', 'افتح رابط الدعوة على الجهاز نفسه.', 'اضغط «تثبيت»، ثم افتح وِرد كأي تطبيق.'],
     button: 'انضم عبر TestFlight',
+  },
+  missing: {
+    title: 'هذه الصفحة غير موجودة',
+    text: 'ربما في العنوان خطأ، أو نُقلت الصفحة.',
+    home: 'إلى الصفحة الرئيسية',
   },
   legal: {
     eyebrow: 'قانوني',

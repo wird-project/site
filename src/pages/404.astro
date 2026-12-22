@@ -1,0 +1,19 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Site from '@/layouts/Site.astro';
+import { website, type Lang } from '@/i18n';
+
+export const prerender = false; // to answer in the language of the address
+const lang = (Astro.currentLocale ?? 'en') as Lang;
+const s = website[lang].missing;
+---
+
+<Site lang={lang} title={`${s.title} · Wird`}>
+	<div class="page frame">
+		<header class="page-head centred">
+			<h1>{s.title}</h1>
+			<p class="lede">{s.text}</p>
+			<a class="btn" href={getRelativeLocaleUrl(lang)}>{s.home}</a>
+		</header>
+	</div>
+</Site>

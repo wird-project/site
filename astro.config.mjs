@@ -2,9 +2,11 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  site: 'https://wird-project.com',
   adapter: cloudflare({ imageService: 'compile' }),
   session: false,
   server: { port: 4330 },
@@ -13,7 +15,11 @@ export default defineConfig({
     defaultLocale: 'en',
     routing: { prefixDefaultLocale: true },
   },
-  integrations: [react()],
+  integrations: [
+    react(),
+    // The root only redirects to a language.
+    sitemap({ filter: (page) => page !== 'https://wird-project.com/' }),
+  ],
   vite: { plugins: [tailwindcss()] },
   fonts: [
     {

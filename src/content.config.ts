@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 const legal = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
-  schema: z.object({ title: z.string(), updated: z.coerce.date() }),
+  schema: z.object({ title: z.string(), description: z.string(), updated: z.coerce.date() }),
 });
 
 export const collections = { legal };

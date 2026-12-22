@@ -10,6 +10,7 @@ const languageName = new Intl.DisplayNames([lang], { type: 'language' });
 ---
 
 <Page title={s.contribute}>
+	<meta slot="head" name="robots" content="noindex" />
 	<h1>{user?.name}</h1>
 	{ability?.can('manage', 'all') && <p>{s.owner}</p>}
 	<h2>{s.grants}</h2>

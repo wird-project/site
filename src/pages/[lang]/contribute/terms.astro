@@ -11,6 +11,7 @@ if (result?.data || Astro.locals.user?.termsAcceptedAt) return Astro.redirect(`/
 ---
 
 <Page title={s.terms}>
+	<meta slot="head" name="robots" content="noindex" />
 	<h1>{s.terms}</h1>
 	<p>{s.termsText}</p>
 	<form method="POST" action={actions.acceptTerms}>
