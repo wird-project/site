@@ -6,8 +6,8 @@ updated: 2026-12-22
 Wird is an iPhone app for adhkār and for reading the Qurʾān, and wird-project.com is its
 website. This policy says what each of them collects, why, how long it is kept and how to have it removed.
 
-**In short:** Wird has no account, no advertising, no analytics and no tracking. What you keep in the app stays on
-your iPhone. The only thing the app sends to us is an anonymous proof that it is a genuine copy of Wird, so that it
+**In short:** Wird has no account, no advertising and no tracking, and the app has no analytics. What you keep in the
+app stays on your iPhone. The only thing the app sends to us is an anonymous proof that it is a genuine copy of Wird, so that it
 can download the Qurʾān.
 
 Wird is made by Mouhamed Gharsallah, Germany, who is responsible for your data under this policy (the controller under the GDPR; "we", "us"). Our details are in the
@@ -82,8 +82,12 @@ Apple's TestFlight terms and [Apple's Privacy Policy](https://www.apple.com/lega
 
 ## The website and the contact form
 
-The website uses no analytics and no advertising cookies.
+The website uses no advertising cookies.
 
+- **Visitor statistics.** To see how many people visit and how fast pages load, the website uses Cloudflare Web
+  Analytics. A small script reports the page visited, the site that linked to it, the country, the browser, operating
+  system and type of device, and loading times. It sets no cookies and does not follow you to other websites. It does
+  not run for visitors from the EU, the EEA, the UK or Switzerland.
 - **Contact form.** The name, email address and message you send are emailed to us so that we can answer. We keep
   them only as long as the conversation needs. The form is protected from spam by Cloudflare Turnstile, which
   checks your browser and IP address with Cloudflare.
@@ -95,11 +99,12 @@ The website uses no analytics and no advertising cookies.
 ## Who else handles data
 
 We do not sell, rent, mine or share your data. We do not use it to build advertising profiles or to train AI models,
-and we use no advertising or analytics services. Two providers process data for us, only to run Wird:
+and we use no advertising services, and no analytics service other than Cloudflare Web Analytics on the website. Two providers process data for us, only to run Wird:
 
 - **Apple**, for App Attest, TestFlight, App Store distribution and iCloud Mail, where contact messages reach us
   ([Apple's Privacy Policy](https://www.apple.com/legal/privacy/));
-- **Cloudflare**, which hosts the website and the download server (Workers, D1, R2, Email Routing and Turnstile)
+- **Cloudflare**, which hosts the website and the download server (Workers, D1, R2, Email Routing, Turnstile and
+  Web Analytics)
   ([Cloudflare's Privacy Policy](https://www.cloudflare.com/privacypolicy/)).
 
 They act under their own privacy commitments, which protect data at least as well as this policy does. Cloudflare is
